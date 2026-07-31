@@ -1,0 +1,228 @@
+'use client'
+
+import { useEffect, useRef, useState, useCallback, Suspense } from 'react'
+import { useSearchParams, useRouter } from 'next/navigation'
+import Link from 'next/link'
+import type { WorkoutActivity, EditorConfig } from '@/lib/types'
+import { DEFAULT_THEME } from '@/lib/themes'
+import { CARD_SIZES } from '@/components/StatsCard'
+import StatsCard from '@/components/StatsCard'
+import EditorControls from '@/components/EditorControls'
+
+const DEFAULT_CONFIG: EditorConfig = {
+  theme: DEFAULT_THEME,
+  format: 'story',
+  showStats: {
+    distance: true,
+    time: true,
+    pace: true,
+    elevation: true,
+    heartRate: true,
+    calories: false,
+    cadence: false,
+  },
+  showRoute: true,
+  showName: true,
+  transparentBg: false,
+}
+
+function EditorContent() {
+  const searchParams = useSearchParams()
+  const router = useRouter()
+  const source = searchParams.get('source')
+  const id = searchParams.get('id')
+
+  const [activity, setActivity] = useState<WorkoutActivity | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [config, setConfig] = useState<EditorConfig>(DEFAULT_CONFIG)
+  const [exporting, setExporting] = useState(false)
+  const cardRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!source || !id) {
+      setError('Missing activity parameters.')
+      setLoading(false)
+      return
+    }
+
+    if (source === 'garmin') {
+      const stored = localStorage.getItem(`garmin_activity_${id}`)
+      if (!stored) {
+        setError('Activity not found. Please re-upload your FIT file.')
+        setLoading(false)
+        return
+      }
+      setActivity(JSON.parse(stored))
+      setLoading(false)
+    } else if (source === 'strava') {
+      fetch(`/api/strava/activity/${id}`)
+        .then((r) => {
+          if (r.status === 401) throw new Error('not_authenticated')
+          if (!r.ok) throw new Error('fetch_failed')
+          return r.json()
+        })
+        .then((data) => {
+          if (data.error) throw new Error(data.error)
+          setActivity(data)
+        })
+        .catch((e) => setError(e.message))
+        .finally(() => setLoading(false))
+    } else {
+      setError('Unknown source.')
+      setLoading(false)
+    }
+  }, [source, id])
+
+  const handleExport = useCallback(async (transparent: boolean) => {
+    if (!cardRef.current || !activity) return
+    setExporting(true)
+    try {
+      const { toPng, toJpeg } = await import('html-to-image')
+      const { width, height } = CARD_SIZES[config.format]
+
+      const dataUrl = transparent
+        ? await toPng(cardRef.current, {
+            pixelRatio: 3,
+            width,
+            height,
+            backgroundColor: undefined,
+          })
+        : await toJpeg(cardRef.current, {
+            quality: 0.96,
+            pixelRatio: 3,
+            width,
+            height,
+          })
+
+      const link = document.createElement('a')
+      link.download = `workout-${activity.id}.${transparent ? 'png' : 'jpg'}`
+      link.href = dataUrl
+      link.click()
+    } catch (e) {
+      console.error('Export error:', e)
+      alert('Export failed. Please try again.')
+    } finally {
+      setExporting(false)
+    }
+  }, [activity, config.format])
+
+  if (loading) {
+    return (
+      <Screen>
+        <div className="flex flex-col items-center gap-3 text-white/40">
+          <div className="w-8 h-8 border-2 border-white/20 border-t-orange-500 rounded-full animate-spin" />
+          <span className="text-sm">Loading activity…</span>
+        </div>
+      </Screen>
+    )
+  }
+
+  if (error === 'not_authenticated') {
+    return (
+      <Screen>
+        <div className="text-center">
+          <p className="text-white/50 mb-4">Session expired. Please reconnect Strava.</p>
+          <a href="/api/strava/auth" className="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold text-sm transition-all">
+            Reconnect Strava
+          </a>
+        </div>
+      </Screen>
+    )
+  }
+
+  if (error || !activity) {
+    return (
+      <Screen>
+        <div className="text-center text-red-400 text-sm">
+          {error ?? 'Activity not found.'}{' '}
+          <Link href="/" className="underline text-white/60">Go back</Link>
+        </div>
+      </Screen>
+    )
+  }
+
+  const { width, height } = CARD_SIZES[config.format]
+  // Scale preview to fit screen while preserving aspect ratio
+  const maxPreviewH = 600
+  const scale = Math.min(1, maxPreviewH / height, 380 / width)
+
+  return (
+    <main className="min-h-screen bg-[#0e0e0e] text-white flex flex-col">
+      {/* Top bar */}
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-white/8 flex-shrink-0">
+        <Link
+          href={source === 'strava' ? '/activities' : '/garmin'}
+          className="text-white/40 hover:text-white transition-colors text-sm"
+        >
+          ← Back
+        </Link>
+        <h1 className="font-bold truncate flex-1 text-sm">{activity.name}</h1>
+      </div>
+
+      {/* Main layout */}
+      <div className="flex flex-col lg:flex-row flex-1 overflow-hidden">
+        {/* Preview */}
+        <div className="flex-1 flex items-center justify-center p-6 bg-[#0e0e0e]"
+          style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0e0e0e 70%)' }}
+        >
+          {/* Checkerboard for transparent mode */}
+          {config.transparentBg && (
+            <div
+              className="absolute"
+              style={{
+                width: width * scale,
+                height: height * scale,
+                backgroundImage: 'linear-gradient(45deg, #333 25%, transparent 25%), linear-gradient(-45deg, #333 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #333 75%), linear-gradient(-45deg, transparent 75%, #333 75%)',
+                backgroundSize: '16px 16px',
+                backgroundPosition: '0 0, 0 8px, 8px -8px, -8px 0px',
+                borderRadius: 12,
+              }}
+            />
+          )}
+          <div
+            style={{
+              transform: `scale(${scale})`,
+              transformOrigin: 'center center',
+              borderRadius: 16,
+              overflow: 'hidden',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+            }}
+          >
+            <StatsCard ref={cardRef} activity={activity} config={config} />
+          </div>
+        </div>
+
+        {/* Controls sidebar */}
+        <div className="w-full lg:w-72 xl:w-80 bg-[#161616] border-t lg:border-t-0 lg:border-l border-white/8 overflow-y-auto p-5 flex-shrink-0">
+          <EditorControls
+            config={config}
+            onChange={setConfig}
+            onExport={handleExport}
+            exporting={exporting}
+          />
+        </div>
+      </div>
+    </main>
+  )
+}
+
+function Screen({ children }: { children: React.ReactNode }) {
+  return (
+    <main className="min-h-screen bg-[#0e0e0e] flex items-center justify-center">
+      {children}
+    </main>
+  )
+}
+
+export default function EditorPage() {
+  return (
+    <Suspense fallback={
+      <main className="min-h-screen bg-[#0e0e0e] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-white/20 border-t-orange-500 rounded-full animate-spin" />
+      </main>
+    }>
+      <EditorContent />
+    </Suspense>
+  )
+}
