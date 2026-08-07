@@ -35,7 +35,7 @@ export const CARD_SIZES: Record<CardFormat, { width: number; height: number }> =
   post: { width: 400, height: 500 },
 }
 
-export type TemplateId = 'minimal' | 'boldHeadline' | 'receipt' | 'retroLcd' | 'editorialBanner' | 'iosWidget'
+export type TemplateId = 'minimal' | 'boldHeadline' | 'receipt' | 'retroLcd' | 'editorialBanner' | 'iosWidget' | 'handDrawnRoute'
 
 export interface ShowStats {
   distance: boolean

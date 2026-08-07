@@ -8,9 +8,10 @@ interface Props {
   color?: string
   width?: number
   height?: number
+  sketchy?: boolean
 }
 
-export default function RouteMap({ latlng, color = '#FF6B35', width = 300, height = 180 }: Props) {
+export default function RouteMap({ latlng, color = '#FF6B35', width = 300, height = 180, sketchy = false }: Props) {
   const { path, startPt, endPt } = useMemo(() => {
     const sampled = samplePoints(latlng, 600)
     const points = normalizeLatlng(sampled, width, height)
@@ -35,6 +36,10 @@ export default function RouteMap({ latlng, color = '#FF6B35', width = 300, heigh
           <feGaussianBlur stdDeviation="2" result="blur" />
           <feComposite in="SourceGraphic" in2="blur" operator="over" />
         </filter>
+        <filter id="sketchy">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="2" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
       </defs>
 
       {/* Shadow path */}
@@ -46,6 +51,7 @@ export default function RouteMap({ latlng, color = '#FF6B35', width = 300, heigh
         strokeLinecap="round"
         strokeLinejoin="round"
         opacity={0.15}
+        filter={sketchy ? 'url(#sketchy)' : undefined}
       />
 
       {/* Main route */}
@@ -57,6 +63,7 @@ export default function RouteMap({ latlng, color = '#FF6B35', width = 300, heigh
         strokeLinecap="round"
         strokeLinejoin="round"
         opacity={0.95}
+        filter={sketchy ? 'url(#sketchy)' : undefined}
       />
 
       {/* Start marker */}

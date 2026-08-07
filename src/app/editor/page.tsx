@@ -153,6 +153,10 @@ function EditorContent() {
   const maxPreviewH = 600
   const scale = Math.min(1, maxPreviewH / height, 380 / width)
 
+  const hasRoute = !!activity?.latlng?.length
+  const effectiveTemplateId = !hasRoute && config.templateId === 'handDrawnRoute' ? 'minimal' : config.templateId
+  const effectiveConfig = { ...config, templateId: effectiveTemplateId }
+
   return (
     <main className="min-h-screen bg-[#0e0e0e] text-white flex flex-col">
       {/* Top bar */}
@@ -195,17 +199,18 @@ function EditorContent() {
               boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
             }}
           >
-            <Card ref={cardRef} activity={activity} config={config} />
+            <Card ref={cardRef} activity={activity} config={effectiveConfig} />
           </div>
         </div>
 
         {/* Controls sidebar */}
         <div className="w-full lg:w-72 xl:w-80 bg-[#161616] border-t lg:border-t-0 lg:border-l border-white/8 overflow-y-auto p-5 flex-shrink-0">
           <EditorControls
-            config={config}
+            config={effectiveConfig}
             onChange={setConfig}
             onExport={handleExport}
             exporting={exporting}
+            hasRoute={hasRoute}
           />
         </div>
       </div>

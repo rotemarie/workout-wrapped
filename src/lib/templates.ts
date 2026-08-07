@@ -6,6 +6,7 @@ import ReceiptTemplate from '@/components/templates/ReceiptTemplate'
 import RetroLcdTemplate from '@/components/templates/RetroLcdTemplate'
 import EditorialBannerTemplate from '@/components/templates/EditorialBannerTemplate'
 import IosWidgetTemplate from '@/components/templates/IosWidgetTemplate'
+import HandDrawnRouteTemplate from '@/components/templates/HandDrawnRouteTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -51,6 +52,12 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
     previewSwatch: { background: '#141414', color: '#ffffff' },
     component: IosWidgetTemplate,
   },
+  handDrawnRoute: {
+    id: 'handDrawnRoute',
+    label: 'Hand-drawn Route',
+    previewSwatch: { background: '#2a2a2a', color: '#ffffff' },
+    component: HandDrawnRouteTemplate,
+  },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['minimal', 'boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget']
+export const TEMPLATE_ORDER: TemplateId[] = ['minimal', 'boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute']
