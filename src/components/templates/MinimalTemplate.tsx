@@ -69,7 +69,7 @@ export default function MinimalTemplate({ activity, format, showStats, showRoute
         </div>
       )}
 
-      {showStats.distance && (
+      {showStats.distance && activity.distance > 0 && (
         <div style={{ marginBottom: 16 }}>
           <div style={{ fontSize: format === 'story' ? 64 : 56, fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1 }}>
             {dist.value}

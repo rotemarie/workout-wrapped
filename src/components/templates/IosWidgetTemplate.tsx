@@ -1,11 +1,14 @@
 'use client'
 
 import type { TemplateProps } from '@/lib/types'
-import { formatDistance } from '@/lib/format-stats'
+import { formatDistance, formatTime } from '@/lib/format-stats'
 import { getSportLabel } from '@/lib/sport-utils'
 
 export default function IosWidgetTemplate({ activity }: TemplateProps) {
+  const hasDistance = activity.distance > 0
   const dist = formatDistance(activity.distance)
+  const heroValue = hasDistance ? dist.value : formatTime(activity.movingTime)
+  const heroUnit = hasDistance ? dist.unit : 'time'
   const dateLabel = new Date(activity.startDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 
   return (
@@ -26,8 +29,8 @@ export default function IosWidgetTemplate({ activity }: TemplateProps) {
         </div>
         <div style={{ color: '#fff', fontSize: 22, fontWeight: 700, marginTop: 12 }}>{getSportLabel(activity.sportType)}</div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 6 }}>
-          <span style={{ color: '#fff', fontSize: 44, fontWeight: 800 }}>{dist.value}</span>
-          <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 18, fontWeight: 600 }}>{dist.unit}</span>
+          <span style={{ color: '#fff', fontSize: 44, fontWeight: 800 }}>{heroValue}</span>
+          <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 18, fontWeight: 600 }}>{heroUnit}</span>
         </div>
       </div>
     </div>

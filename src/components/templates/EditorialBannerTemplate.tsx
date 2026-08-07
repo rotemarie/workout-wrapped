@@ -15,6 +15,10 @@ function getTimeOfDay(dateIso: string): string {
 export default function EditorialBannerTemplate({ activity, format }: TemplateProps) {
   const dist = formatDistance(activity.distance)
   const headline = `${getTimeOfDay(activity.startDate)} ${getSportLabel(activity.sportType)}`
+  const subtitle = [
+    activity.distance > 0 && `${dist.value} ${dist.unit}`,
+    activity.avgSpeed > 0 && `${formatPace(activity.avgSpeed, activity.sportType)}${getPaceUnit(activity.sportType)}`,
+  ].filter(Boolean).join(' · ')
 
   return (
     <div
@@ -53,19 +57,20 @@ export default function EditorialBannerTemplate({ activity, format }: TemplatePr
       >
         {headline}
       </div>
-      <div
-        style={{
-          marginTop: 14,
-          fontFamily: 'var(--font-playfair)',
-          fontStyle: 'italic',
-          fontSize: 18,
-          color: '#fff',
-          textShadow: '0 2px 12px rgba(0,0,0,0.6)',
-        }}
-      >
-        {dist.value} {dist.unit}
-        {activity.avgSpeed > 0 && ` · ${formatPace(activity.avgSpeed, activity.sportType)}${getPaceUnit(activity.sportType)}`}
-      </div>
+      {subtitle && (
+        <div
+          style={{
+            marginTop: 14,
+            fontFamily: 'var(--font-playfair)',
+            fontStyle: 'italic',
+            fontSize: 18,
+            color: '#fff',
+            textShadow: '0 2px 12px rgba(0,0,0,0.6)',
+          }}
+        >
+          {subtitle}
+        </div>
+      )}
     </div>
   )
 }

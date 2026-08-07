@@ -5,6 +5,10 @@ import { formatDistance, formatTime, formatPace, getPaceUnit } from '@/lib/forma
 
 export default function RetroLcdTemplate({ activity, format }: TemplateProps) {
   const dist = formatDistance(activity.distance)
+  const subtitle = [
+    activity.distance > 0 && `${dist.value} ${dist.unit}`,
+    activity.avgSpeed > 0 && `${formatPace(activity.avgSpeed, activity.sportType)}${getPaceUnit(activity.sportType)}`,
+  ].filter(Boolean).join('  ·  ')
 
   return (
     <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, boxSizing: 'border-box' }}>
@@ -39,19 +43,20 @@ export default function RetroLcdTemplate({ activity, format }: TemplateProps) {
             {formatTime(activity.movingTime)}
           </span>
         </div>
-        <div
-          style={{
-            textAlign: 'center',
-            marginTop: 10,
-            fontFamily: 'var(--font-space-mono)',
-            fontWeight: 700,
-            fontSize: 13,
-            color: '#1a1a1a',
-          }}
-        >
-          {dist.value} {dist.unit}
-          {activity.avgSpeed > 0 && `  ·  ${formatPace(activity.avgSpeed, activity.sportType)}${getPaceUnit(activity.sportType)}`}
-        </div>
+        {subtitle && (
+          <div
+            style={{
+              textAlign: 'center',
+              marginTop: 10,
+              fontFamily: 'var(--font-space-mono)',
+              fontWeight: 700,
+              fontSize: 13,
+              color: '#1a1a1a',
+            }}
+          >
+            {subtitle}
+          </div>
+        )}
       </div>
     </div>
   )
