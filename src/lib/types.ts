@@ -27,15 +27,15 @@ export interface WorkoutActivity {
   altitude?: number[]
 }
 
-export interface EditorTheme {
-  id: string
-  name: string
-  background: string
-  primaryText: string
-  secondaryText: string
-  accent: string
-  cardBg: string
+export type CardFormat = 'story' | 'square' | 'post'
+
+export const CARD_SIZES: Record<CardFormat, { width: number; height: number }> = {
+  story: { width: 390, height: 693 },
+  square: { width: 400, height: 400 },
+  post: { width: 400, height: 500 },
 }
+
+export type TemplateId = 'minimal'
 
 export interface ShowStats {
   distance: boolean
@@ -47,12 +47,19 @@ export interface ShowStats {
   cadence: boolean
 }
 
+export interface TemplateProps {
+  activity: WorkoutActivity
+  format: CardFormat
+  showStats: ShowStats
+  showRoute: boolean
+  showName: boolean
+}
+
 export interface EditorConfig {
-  theme: EditorTheme
-  format: 'story' | 'square' | 'post'
+  templateId: TemplateId
+  format: CardFormat
   showStats: ShowStats
   showRoute: boolean
   showName: boolean
   backgroundImage?: string
-  transparentBg: boolean
 }

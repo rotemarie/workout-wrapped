@@ -2,8 +2,8 @@
 
 import { useRef } from 'react'
 import type { EditorConfig } from '@/lib/types'
-import { THEMES } from '@/lib/themes'
-import { CARD_SIZES } from './StatsCard'
+import { CARD_SIZES } from '@/lib/types'
+import { TEMPLATES, TEMPLATE_ORDER } from '@/lib/templates'
 
 interface Props {
   config: EditorConfig
@@ -44,7 +44,7 @@ export default function EditorControls({ config, onChange, onExport, exporting }
     if (!file) return
     const reader = new FileReader()
     reader.onload = (ev) => {
-      onChange({ ...config, backgroundImage: ev.target?.result as string, transparentBg: false })
+      onChange({ ...config, backgroundImage: ev.target?.result as string })
     }
     reader.readAsDataURL(file)
   }
@@ -71,25 +71,27 @@ export default function EditorControls({ config, onChange, onExport, exporting }
         </div>
       </section>
 
-      {/* Theme */}
+      {/* Template gallery */}
       <section>
-        <Label>Theme</Label>
-        <div className="grid grid-cols-3 gap-2 mt-2">
-          {Object.values(THEMES).map((theme) => (
-            <button
-              key={theme.id}
-              onClick={() => set('theme', theme)}
-              className={`relative h-10 rounded-xl overflow-hidden border-2 transition-all ${
-                config.theme.id === theme.id ? 'border-orange-500 scale-105' : 'border-transparent'
-              }`}
-              style={{ background: theme.background }}
-              title={theme.name}
-            >
-              <span className="text-[9px] font-bold" style={{ color: theme.primaryText, textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>
-                {theme.name}
-              </span>
-            </button>
-          ))}
+        <Label>Template</Label>
+        <div className="grid grid-cols-2 gap-2 mt-2">
+          {TEMPLATE_ORDER.map((id) => {
+            const tpl = TEMPLATES[id]
+            return (
+              <button
+                key={id}
+                onClick={() => set('templateId', id)}
+                className={`relative h-14 rounded-xl overflow-hidden border-2 flex items-center justify-center transition-all ${
+                  config.templateId === id ? 'border-orange-500 scale-[1.02]' : 'border-transparent'
+                }`}
+                style={{ background: tpl.previewSwatch.background }}
+              >
+                <span className="text-[11px] font-bold" style={{ color: tpl.previewSwatch.color }}>
+                  {tpl.label}
+                </span>
+              </button>
+            )
+          })}
         </div>
       </section>
 
@@ -98,16 +100,6 @@ export default function EditorControls({ config, onChange, onExport, exporting }
         <Label>Background</Label>
         <div className="flex gap-2 mt-2">
           <button
-            onClick={() => onChange({ ...config, backgroundImage: undefined, transparentBg: false })}
-            className={`flex-1 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
-              !config.backgroundImage && !config.transparentBg
-                ? 'bg-orange-500 border-orange-500 text-white'
-                : 'border-white/10 text-white/60 hover:border-white/30'
-            }`}
-          >
-            Theme
-          </button>
-          <button
             onClick={() => fileRef.current?.click()}
             className={`flex-1 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
               config.backgroundImage
@@ -115,71 +107,65 @@ export default function EditorControls({ config, onChange, onExport, exporting }
                 : 'border-white/10 text-white/60 hover:border-white/30'
             }`}
           >
-            {config.backgroundImage ? 'Change Image' : 'Upload Image'}
-          </button>
-          <button
-            onClick={() => onChange({ ...config, backgroundImage: undefined, transparentBg: true })}
-            className={`flex-1 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
-              config.transparentBg
-                ? 'bg-orange-500 border-orange-500 text-white'
-                : 'border-white/10 text-white/60 hover:border-white/30'
-            }`}
-          >
-            Transparent
+            {config.backgroundImage ? 'Change Photo' : 'Upload Photo'}
           </button>
         </div>
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
-        {config.backgroundImage && (
+        {config.backgroundImage ? (
           <button
             onClick={() => set('backgroundImage', undefined)}
             className="mt-1.5 text-xs text-white/40 hover:text-white/70 transition-colors"
           >
-            Remove image
+            Remove photo (back to transparent)
           </button>
+        ) : (
+          <p className="mt-1.5 text-xs text-white/30">
+            Transparent by default — upload a photo to preview it composited.
+          </p>
         )}
       </section>
 
-      {/* Stats */}
-      <section>
-        <Label>Stats to Show</Label>
-        <div className="flex flex-col gap-2 mt-2">
-          {(Object.keys(STAT_LABELS) as (keyof typeof STAT_LABELS)[]).map((key) => (
-            <label key={key} className="flex items-center justify-between cursor-pointer group">
-              <span className="text-white/70 group-hover:text-white transition-colors">
-                {STAT_LABELS[key]}
-              </span>
-              <Toggle
-                checked={config.showStats[key]}
-                onChange={() => toggleStat(key)}
-              />
-            </label>
-          ))}
-        </div>
-      </section>
+      {/* Stats (Minimal only) */}
+      {config.templateId === 'minimal' && (
+        <section>
+          <Label>Stats to Show</Label>
+          <div className="flex flex-col gap-2 mt-2">
+            {(Object.keys(STAT_LABELS) as (keyof typeof STAT_LABELS)[]).map((key) => (
+              <label key={key} className="flex items-center justify-between cursor-pointer group">
+                <span className="text-white/70 group-hover:text-white transition-colors">{STAT_LABELS[key]}</span>
+                <Toggle checked={config.showStats[key]} onChange={() => toggleStat(key)} />
+              </label>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* Display */}
-      <section>
-        <Label>Display</Label>
-        <div className="flex flex-col gap-2 mt-2">
-          <label className="flex items-center justify-between cursor-pointer group">
-            <span className="text-white/70 group-hover:text-white transition-colors">Route Map</span>
-            <Toggle checked={config.showRoute} onChange={() => set('showRoute', !config.showRoute)} />
-          </label>
-          <label className="flex items-center justify-between cursor-pointer group">
-            <span className="text-white/70 group-hover:text-white transition-colors">Activity Name</span>
-            <Toggle checked={config.showName} onChange={() => set('showName', !config.showName)} />
-          </label>
-        </div>
-      </section>
+      {/* Display (Minimal only) */}
+      {config.templateId === 'minimal' && (
+        <section>
+          <Label>Display</Label>
+          <div className="flex flex-col gap-2 mt-2">
+            <label className="flex items-center justify-between cursor-pointer group">
+              <span className="text-white/70 group-hover:text-white transition-colors">Route Map</span>
+              <Toggle checked={config.showRoute} onChange={() => set('showRoute', !config.showRoute)} />
+            </label>
+            <label className="flex items-center justify-between cursor-pointer group">
+              <span className="text-white/70 group-hover:text-white transition-colors">Activity Name</span>
+              <Toggle checked={config.showName} onChange={() => set('showName', !config.showName)} />
+            </label>
+          </div>
+        </section>
+      )}
 
       {/* Export */}
       <section className="flex flex-col gap-2 pt-2 border-t border-white/10">
         <button
           onClick={() => onExport(false)}
-          disabled={exporting}
-          className="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold text-sm transition-all disabled:opacity-50"
+          disabled={exporting || !config.backgroundImage}
+          title={!config.backgroundImage ? 'Upload a photo first to export a composited JPG' : undefined}
+          className="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
-          {exporting ? 'Exporting…' : config.backgroundImage ? 'Download with Background (JPG)' : 'Download JPG'}
+          {exporting ? 'Exporting…' : 'Download JPG (with your photo)'}
         </button>
         <button
           onClick={() => onExport(true)}

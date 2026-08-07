@@ -4,13 +4,11 @@ import { useEffect, useRef, useState, useCallback, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import type { WorkoutActivity, EditorConfig } from '@/lib/types'
-import { DEFAULT_THEME } from '@/lib/themes'
-import { CARD_SIZES } from '@/components/StatsCard'
-import StatsCard from '@/components/StatsCard'
+import Card, { CARD_SIZES } from '@/components/Card'
 import EditorControls from '@/components/EditorControls'
 
 const DEFAULT_CONFIG: EditorConfig = {
-  theme: DEFAULT_THEME,
+  templateId: 'minimal',
   format: 'story',
   showStats: {
     distance: true,
@@ -23,7 +21,6 @@ const DEFAULT_CONFIG: EditorConfig = {
   },
   showRoute: true,
   showName: true,
-  transparentBg: false,
 }
 
 function EditorContent() {
@@ -176,7 +173,7 @@ function EditorContent() {
           style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0e0e0e 70%)' }}
         >
           {/* Checkerboard for transparent mode */}
-          {config.transparentBg && (
+          {!config.backgroundImage && (
             <div
               className="absolute"
               style={{
@@ -198,7 +195,7 @@ function EditorContent() {
               boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
             }}
           >
-            <StatsCard ref={cardRef} activity={activity} config={config} />
+            <Card ref={cardRef} activity={activity} config={config} />
           </div>
         </div>
 
