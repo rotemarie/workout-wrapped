@@ -5,6 +5,7 @@ import BoldHeadlineTemplate from '@/components/templates/BoldHeadlineTemplate'
 import ReceiptTemplate from '@/components/templates/ReceiptTemplate'
 import RetroLcdTemplate from '@/components/templates/RetroLcdTemplate'
 import EditorialBannerTemplate from '@/components/templates/EditorialBannerTemplate'
+import IosWidgetTemplate from '@/components/templates/IosWidgetTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -44,6 +45,12 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
     previewSwatch: { background: '#c1440e', color: '#ffffff' },
     component: EditorialBannerTemplate,
   },
+  iosWidget: {
+    id: 'iosWidget',
+    label: 'iOS Widget',
+    previewSwatch: { background: '#141414', color: '#ffffff' },
+    component: IosWidgetTemplate,
+  },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['minimal', 'boldHeadline', 'receipt', 'retroLcd', 'editorialBanner']
+export const TEMPLATE_ORDER: TemplateId[] = ['minimal', 'boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget']
