@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import type { TemplateId, TemplateProps } from './types'
 import MinimalTemplate from '@/components/templates/MinimalTemplate'
 import BoldHeadlineTemplate from '@/components/templates/BoldHeadlineTemplate'
+import ReceiptTemplate from '@/components/templates/ReceiptTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -23,6 +24,12 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
     previewSwatch: { background: '#000000', color: '#ffffff' },
     component: BoldHeadlineTemplate,
   },
+  receipt: {
+    id: 'receipt',
+    label: 'Receipt',
+    previewSwatch: { background: '#fdfdfa', color: '#1a1a1a' },
+    component: ReceiptTemplate,
+  },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['minimal', 'boldHeadline']
+export const TEMPLATE_ORDER: TemplateId[] = ['minimal', 'boldHeadline', 'receipt']
