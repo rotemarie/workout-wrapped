@@ -44,7 +44,7 @@ export default function BoldHeadlineTemplate({ activity, format }: TemplateProps
             display: 'flex',
             gap: 16,
             marginTop: 12,
-            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+            fontFamily: "var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif",
             fontSize: 15,
             fontWeight: 700,
             letterSpacing: '0.04em',

@@ -43,7 +43,7 @@ export default function MinimalTemplate({ activity, format, showStats, showRoute
         boxSizing: 'border-box',
         color: '#ffffff',
         textShadow: '0 2px 10px rgba(0,0,0,0.5)',
-        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+        fontFamily: "var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif",
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
