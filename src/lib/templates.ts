@@ -3,6 +3,7 @@ import type { TemplateId, TemplateProps } from './types'
 import MinimalTemplate from '@/components/templates/MinimalTemplate'
 import BoldHeadlineTemplate from '@/components/templates/BoldHeadlineTemplate'
 import ReceiptTemplate from '@/components/templates/ReceiptTemplate'
+import RetroLcdTemplate from '@/components/templates/RetroLcdTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -30,6 +31,12 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
     previewSwatch: { background: '#fdfdfa', color: '#1a1a1a' },
     component: ReceiptTemplate,
   },
+  retroLcd: {
+    id: 'retroLcd',
+    label: 'Retro LCD',
+    previewSwatch: { background: '#f4c430', color: '#1a1a1a' },
+    component: RetroLcdTemplate,
+  },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['minimal', 'boldHeadline', 'receipt']
+export const TEMPLATE_ORDER: TemplateId[] = ['minimal', 'boldHeadline', 'receipt', 'retroLcd']
