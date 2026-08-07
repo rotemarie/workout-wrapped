@@ -26,8 +26,8 @@ export default async function Home({
 
         {/* Cards */}
         <div className="flex flex-col gap-4">
-          <a
-            href="/api/strava/auth"
+          <Link
+            href="/strava"
             className="block p-5 rounded-2xl border border-white/10 hover:border-orange-500/60 bg-white/5 transition-all group"
           >
             <div className="flex items-center gap-4">
@@ -39,17 +39,17 @@ export default async function Home({
               </div>
               <div>
                 <div className="font-bold text-base group-hover:text-orange-400 transition-colors">
-                  Connect Strava
+                  Upload Strava Export
                 </div>
                 <div className="text-white/50 text-xs mt-0.5">
-                  Sync your recent activities automatically
+                  Export from Strava and upload here
                 </div>
               </div>
               <span className="ml-auto text-white/20 group-hover:text-orange-500 transition-colors text-xl">
                 →
               </span>
             </div>
-          </a>
+          </Link>
 
           <Link
             href="/garmin"

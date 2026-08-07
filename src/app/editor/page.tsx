@@ -55,6 +55,15 @@ function EditorContent() {
       }
       setActivity(JSON.parse(stored))
       setLoading(false)
+    } else if (source === 'strava-import') {
+      const stored = localStorage.getItem(`strava_import_activity_${id}`)
+      if (!stored) {
+        setError('Activity not found. Please re-upload your TCX file.')
+        setLoading(false)
+        return
+      }
+      setActivity(JSON.parse(stored))
+      setLoading(false)
     } else if (source === 'strava') {
       fetch(`/api/strava/activity/${id}`)
         .then((r) => {
@@ -152,7 +161,7 @@ function EditorContent() {
       {/* Top bar */}
       <div className="flex items-center gap-3 px-4 py-3 border-b border-white/8 flex-shrink-0">
         <Link
-          href={source === 'strava' ? '/activities' : '/garmin'}
+          href={source === 'strava' ? '/activities' : source === 'strava-import' ? '/strava' : '/garmin'}
           className="text-white/40 hover:text-white transition-colors text-sm"
         >
           ← Back
