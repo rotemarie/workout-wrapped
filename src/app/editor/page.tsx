@@ -5,22 +5,29 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import type { WorkoutActivity, EditorConfig } from '@/lib/types'
 import Card, { CARD_SIZES } from '@/components/Card'
-import EditorControls from '@/components/EditorControls'
+import FormatPicker from '@/components/editor/FormatPicker'
+import BackgroundControl from '@/components/editor/BackgroundControl'
+import ExportControls from '@/components/editor/ExportControls'
+import PresetControls from '@/components/editor/PresetControls'
+import CustomControls from '@/components/editor/CustomControls'
+import { TEMPLATE_ORDER } from '@/lib/templates'
+import { createDefaultLayout } from '@/lib/canvas-elements'
 
-const DEFAULT_CONFIG: EditorConfig = {
-  templateId: 'minimal',
+const LOADING_CONFIG: EditorConfig = {
+  mode: 'custom',
   format: 'story',
-  showStats: {
-    distance: true,
-    time: true,
-    pace: true,
-    elevation: true,
-    heartRate: true,
-    calories: false,
-    cadence: false,
-  },
-  showRoute: true,
-  showName: true,
+  custom: { elements: [] },
+  preset: { templateId: TEMPLATE_ORDER[0] },
+}
+
+function getDefaultConfig(activity: WorkoutActivity): EditorConfig {
+  const hasRoute = !!activity.latlng?.length
+  return {
+    mode: 'custom',
+    format: 'story',
+    custom: { elements: createDefaultLayout(hasRoute) },
+    preset: { templateId: TEMPLATE_ORDER[0] },
+  }
 }
 
 function EditorContent() {
@@ -32,7 +39,7 @@ function EditorContent() {
   const [activity, setActivity] = useState<WorkoutActivity | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [config, setConfig] = useState<EditorConfig>(DEFAULT_CONFIG)
+  const [config, setConfig] = useState<EditorConfig>(LOADING_CONFIG)
   const [exporting, setExporting] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
 
@@ -43,6 +50,11 @@ function EditorContent() {
       return
     }
 
+    function applyActivity(data: WorkoutActivity) {
+      setActivity(data)
+      setConfig(getDefaultConfig(data))
+    }
+
     if (source === 'garmin') {
       const stored = localStorage.getItem(`garmin_activity_${id}`)
       if (!stored) {
@@ -50,7 +62,7 @@ function EditorContent() {
         setLoading(false)
         return
       }
-      setActivity(JSON.parse(stored))
+      applyActivity(JSON.parse(stored))
       setLoading(false)
     } else if (source === 'strava-import') {
       const stored = localStorage.getItem(`strava_import_activity_${id}`)
@@ -59,7 +71,7 @@ function EditorContent() {
         setLoading(false)
         return
       }
-      setActivity(JSON.parse(stored))
+      applyActivity(JSON.parse(stored))
       setLoading(false)
     } else if (source === 'strava') {
       fetch(`/api/strava/activity/${id}`)
@@ -70,7 +82,7 @@ function EditorContent() {
         })
         .then((data) => {
           if (data.error) throw new Error(data.error)
-          setActivity(data)
+          applyActivity(data)
         })
         .catch((e) => setError(e.message))
         .finally(() => setLoading(false))
@@ -149,13 +161,14 @@ function EditorContent() {
   }
 
   const { width, height } = CARD_SIZES[config.format]
-  // Scale preview to fit screen while preserving aspect ratio
   const maxPreviewH = 600
   const scale = Math.min(1, maxPreviewH / height, 380 / width)
 
   const hasRoute = !!activity?.latlng?.length
-  const effectiveTemplateId = !hasRoute && config.templateId === 'handDrawnRoute' ? 'minimal' : config.templateId
-  const effectiveConfig = { ...config, templateId: effectiveTemplateId }
+  const effectiveTemplateId =
+    !hasRoute && config.preset.templateId === 'handDrawnRoute' ? TEMPLATE_ORDER[0] : config.preset.templateId
+  const effectiveConfig: EditorConfig =
+    config.mode === 'preset' ? { ...config, preset: { templateId: effectiveTemplateId } } : config
 
   return (
     <main className="min-h-screen bg-[#0e0e0e] text-white flex flex-col">
@@ -176,7 +189,6 @@ function EditorContent() {
         <div className="flex-1 flex items-center justify-center p-6 bg-[#0e0e0e]"
           style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0e0e0e 70%)' }}
         >
-          {/* Checkerboard for transparent mode */}
           {!config.backgroundImage && (
             <div
               className="absolute"
@@ -194,6 +206,7 @@ function EditorContent() {
             style={{
               transform: `scale(${scale})`,
               transformOrigin: 'center center',
+              position: 'relative',
               borderRadius: 16,
               overflow: 'hidden',
               boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
@@ -204,17 +217,54 @@ function EditorContent() {
         </div>
 
         {/* Controls sidebar */}
-        <div className="w-full lg:w-72 xl:w-80 bg-[#161616] border-t lg:border-t-0 lg:border-l border-white/8 overflow-y-auto p-5 flex-shrink-0">
-          <EditorControls
-            config={effectiveConfig}
-            onChange={setConfig}
-            onExport={handleExport}
-            exporting={exporting}
-            hasRoute={hasRoute}
+        <div className="w-full lg:w-72 xl:w-80 bg-[#161616] border-t lg:border-t-0 lg:border-l border-white/8 overflow-y-auto p-5 flex flex-col gap-5 flex-shrink-0">
+          <FormatPicker format={config.format} onChange={(format) => setConfig({ ...config, format })} />
+
+          <div className="flex gap-2 p-1 bg-white/5 rounded-xl">
+            <TabButton active={config.mode === 'custom'} onClick={() => setConfig({ ...config, mode: 'custom' })}>
+              Custom
+            </TabButton>
+            <TabButton active={config.mode === 'preset'} onClick={() => setConfig({ ...config, mode: 'preset' })}>
+              Presets
+            </TabButton>
+          </div>
+
+          {config.mode === 'custom' ? (
+            <CustomControls
+              config={config.custom}
+              onChange={(custom) => setConfig({ ...config, custom })}
+              hasRoute={hasRoute}
+            />
+          ) : (
+            <PresetControls
+              templateId={effectiveTemplateId}
+              onChange={(templateId) => setConfig({ ...config, preset: { templateId } })}
+              hasRoute={hasRoute}
+            />
+          )}
+
+          <BackgroundControl
+            backgroundImage={config.backgroundImage}
+            onChange={(backgroundImage) => setConfig({ ...config, backgroundImage })}
           />
+
+          <ExportControls onExport={handleExport} exporting={exporting} hasBackgroundImage={!!config.backgroundImage} />
         </div>
       </div>
     </main>
+  )
+}
+
+function TabButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all ${
+        active ? 'bg-orange-500 text-white' : 'text-white/50 hover:text-white'
+      }`}
+    >
+      {children}
+    </button>
   )
 }
 

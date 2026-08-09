@@ -27,39 +27,58 @@ export interface WorkoutActivity {
   altitude?: number[]
 }
 
-export type CardFormat = 'story' | 'square' | 'post'
+export type CardFormat = 'story' | 'square' | 'post' | 'landscape' | 'pin'
 
-export const CARD_SIZES: Record<CardFormat, { width: number; height: number }> = {
-  story: { width: 390, height: 693 },
-  square: { width: 400, height: 400 },
-  post: { width: 400, height: 500 },
+export const CARD_SIZES: Record<CardFormat, { width: number; height: number; label: string }> = {
+  story: { width: 390, height: 693, label: 'Story (9:16)' },
+  square: { width: 400, height: 400, label: 'Square (1:1)' },
+  post: { width: 400, height: 500, label: 'Post (4:5)' },
+  landscape: { width: 693, height: 390, label: 'Landscape (16:9)' },
+  pin: { width: 400, height: 600, label: 'Pin (2:3)' },
 }
 
-export type TemplateId = 'minimal' | 'boldHeadline' | 'receipt' | 'retroLcd' | 'editorialBanner' | 'iosWidget' | 'handDrawnRoute'
+export const FORMAT_ORDER: CardFormat[] = ['story', 'square', 'post', 'landscape', 'pin']
 
-export interface ShowStats {
-  distance: boolean
-  time: boolean
-  pace: boolean
-  elevation: boolean
-  heartRate: boolean
-  calories: boolean
-  cadence: boolean
-}
+export type TemplateId = 'boldHeadline' | 'receipt' | 'retroLcd' | 'editorialBanner' | 'iosWidget' | 'handDrawnRoute'
 
 export interface TemplateProps {
   activity: WorkoutActivity
   format: CardFormat
-  showStats: ShowStats
-  showRoute: boolean
-  showName: boolean
+}
+
+export type ElementType =
+  | 'distance' | 'time' | 'pace' | 'elevation' | 'heartRate'
+  | 'calories' | 'cadence' | 'route' | 'nameDate'
+
+export type FontId =
+  | 'geistSans' | 'geistMono' | 'anton' | 'spaceMono' | 'playfair' | 'caveat' | 'bebasNeue' | 'oswald'
+
+export interface CanvasElement {
+  id: string
+  type: ElementType
+  xPct: number
+  yPct: number
+  widthPct: number
+  heightPct: number
+  zIndex: number
+  font: FontId
+  color: string
+  chipColor?: string
+  chipOpacity?: number
+}
+
+export interface CustomModeConfig {
+  elements: CanvasElement[]
+}
+
+export interface PresetModeConfig {
+  templateId: TemplateId
 }
 
 export interface EditorConfig {
-  templateId: TemplateId
+  mode: 'custom' | 'preset'
   format: CardFormat
-  showStats: ShowStats
-  showRoute: boolean
-  showName: boolean
   backgroundImage?: string
+  custom: CustomModeConfig
+  preset: PresetModeConfig
 }

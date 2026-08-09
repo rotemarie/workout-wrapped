@@ -4,6 +4,7 @@ import { forwardRef } from 'react'
 import type { WorkoutActivity, EditorConfig } from '@/lib/types'
 import { CARD_SIZES } from '@/lib/types'
 import { TEMPLATES } from '@/lib/templates'
+import CanvasRenderer from './CanvasRenderer'
 
 export { CARD_SIZES }
 
@@ -13,9 +14,9 @@ interface Props {
 }
 
 const Card = forwardRef<HTMLDivElement, Props>(({ activity, config }, ref) => {
-  const { templateId, format, backgroundImage, showStats, showRoute, showName } = config
+  const { format, backgroundImage, mode } = config
   const { width, height } = CARD_SIZES[format]
-  const Template = TEMPLATES[templateId].component
+  const Template = mode === 'preset' ? TEMPLATES[config.preset.templateId].component : null
 
   const containerStyle: React.CSSProperties = {
     width,
@@ -43,7 +44,11 @@ const Card = forwardRef<HTMLDivElement, Props>(({ activity, config }, ref) => {
         />
       )}
       <div style={{ position: 'relative', zIndex: 1, width: '100%', height: '100%' }}>
-        <Template activity={activity} format={format} showStats={showStats} showRoute={showRoute} showName={showName} />
+        {Template ? (
+          <Template activity={activity} format={format} />
+        ) : (
+          <CanvasRenderer activity={activity} format={format} elements={config.custom.elements} />
+        )}
       </div>
     </div>
   )
