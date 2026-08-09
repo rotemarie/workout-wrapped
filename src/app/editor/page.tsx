@@ -10,6 +10,7 @@ import BackgroundControl from '@/components/editor/BackgroundControl'
 import ExportControls from '@/components/editor/ExportControls'
 import PresetControls from '@/components/editor/PresetControls'
 import CustomControls from '@/components/editor/CustomControls'
+import CanvasEditor from '@/components/CanvasEditor'
 import { TEMPLATE_ORDER } from '@/lib/templates'
 import { createDefaultLayout } from '@/lib/canvas-elements'
 
@@ -41,6 +42,7 @@ function EditorContent() {
   const [error, setError] = useState<string | null>(null)
   const [config, setConfig] = useState<EditorConfig>(LOADING_CONFIG)
   const [exporting, setExporting] = useState(false)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
   const cardRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -213,6 +215,16 @@ function EditorContent() {
             }}
           >
             <Card ref={cardRef} activity={activity} config={effectiveConfig} />
+            {config.mode === 'custom' && (
+              <CanvasEditor
+                format={config.format}
+                elements={config.custom.elements}
+                selectedId={selectedId}
+                onSelect={setSelectedId}
+                onChange={(elements) => setConfig({ ...config, custom: { elements } })}
+                scale={scale}
+              />
+            )}
           </div>
         </div>
 
@@ -234,6 +246,8 @@ function EditorContent() {
               config={config.custom}
               onChange={(custom) => setConfig({ ...config, custom })}
               hasRoute={hasRoute}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
             />
           ) : (
             <PresetControls
