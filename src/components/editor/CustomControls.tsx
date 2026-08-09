@@ -17,12 +17,13 @@ interface Props {
   config: CustomModeConfig
   onChange: (config: CustomModeConfig) => void
   hasRoute: boolean
+  renderableTypes: Set<ElementType>
   selectedId: string | null
   onSelect: (id: string | null) => void
   format: CardFormat
 }
 
-export default function CustomControls({ config, onChange, hasRoute, selectedId, onSelect, format }: Props) {
+export default function CustomControls({ config, onChange, renderableTypes, selectedId, onSelect, format }: Props) {
   const selected = config.elements.find((el) => el.id === selectedId) ?? null
 
   const [templates, setTemplates] = useState<SavedCustomTemplate[]>(() => listCustomTemplates())
@@ -86,10 +87,17 @@ export default function CustomControls({ config, onChange, hasRoute, selectedId,
         <Label>Elements</Label>
         <div className="flex flex-col gap-2 mt-2">
           {ELEMENT_ORDER.map((type) => {
-            const disabled = type === 'route' && !hasRoute
             const active = isOn(type)
+            const noData = !renderableTypes.has(type)
+            // Only block *adding* a type with no data; an already-present element must stay removable.
+            const disabled = noData && !active
+            const title = disabled
+              ? type === 'route'
+                ? 'This activity has no GPS route data'
+                : 'This activity has no data for this stat'
+              : undefined
             return (
-              <div key={type} className="flex items-center justify-between">
+              <div key={type} className="flex items-center justify-between" title={title}>
                 <button
                   onClick={() => active && onSelect(type)}
                   disabled={!active}

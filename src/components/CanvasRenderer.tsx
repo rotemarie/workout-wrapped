@@ -29,7 +29,7 @@ export default function CanvasRenderer({ activity, format, elements }: Props) {
           width: `${el.widthPct}%`,
           height: `${el.heightPct}%`,
           zIndex: el.zIndex,
-          fontFamily: FONTS[el.font].cssVar,
+          fontFamily: (FONTS[el.font] ?? FONTS.geistSans).cssVar,
           color: el.color,
         }
 

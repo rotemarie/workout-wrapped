@@ -1,7 +1,7 @@
 'use client'
 
 import { Rnd } from 'react-rnd'
-import type { CanvasElement, CardFormat } from '@/lib/types'
+import type { CanvasElement, CardFormat, ElementType } from '@/lib/types'
 import { CARD_SIZES } from '@/lib/types'
 import { ELEMENT_LABELS } from '@/lib/canvas-elements'
 
@@ -12,9 +12,10 @@ interface Props {
   onSelect: (id: string | null) => void
   onChange: (elements: CanvasElement[]) => void
   scale: number
+  renderableTypes: Set<ElementType>
 }
 
-export default function CanvasEditor({ format, elements, selectedId, onSelect, onChange, scale }: Props) {
+export default function CanvasEditor({ format, elements, selectedId, onSelect, onChange, scale, renderableTypes }: Props) {
   const { width, height } = CARD_SIZES[format]
 
   function updateElement(id: string, patch: Partial<CanvasElement>) {
@@ -23,12 +24,13 @@ export default function CanvasEditor({ format, elements, selectedId, onSelect, o
 
   return (
     <div
-      style={{ position: 'absolute', top: 0, left: 0, width, height }}
+      style={{ position: 'absolute', top: 0, left: 0, width, height, zIndex: 2, isolation: 'isolate' as const }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onSelect(null)
       }}
     >
       {elements.map((el) => {
+        if (!renderableTypes.has(el.type)) return null
         const isSelected = el.id === selectedId
         return (
           <Rnd

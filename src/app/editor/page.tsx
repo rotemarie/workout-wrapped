@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useCallback, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
-import type { WorkoutActivity, EditorConfig } from '@/lib/types'
+import type { WorkoutActivity, EditorConfig, ElementType } from '@/lib/types'
 import Card, { CARD_SIZES } from '@/components/Card'
 import FormatPicker from '@/components/editor/FormatPicker'
 import BackgroundControl from '@/components/editor/BackgroundControl'
@@ -12,7 +12,7 @@ import PresetControls from '@/components/editor/PresetControls'
 import CustomControls from '@/components/editor/CustomControls'
 import CanvasEditor from '@/components/CanvasEditor'
 import { TEMPLATE_ORDER } from '@/lib/templates'
-import { createDefaultLayout } from '@/lib/canvas-elements'
+import { createDefaultLayout, ELEMENT_ORDER, getStatValue } from '@/lib/canvas-elements'
 
 const LOADING_CONFIG: EditorConfig = {
   mode: 'custom',
@@ -167,6 +167,13 @@ function EditorContent() {
   const scale = Math.min(1, maxPreviewH / height, 380 / width)
 
   const hasRoute = !!activity?.latlng?.length
+  const renderableTypes: Set<ElementType> = new Set(
+    ELEMENT_ORDER.filter((type) => {
+      if (type === 'route') return hasRoute
+      if (type === 'nameDate') return true
+      return getStatValue(type, activity) !== null
+    })
+  )
   const effectiveTemplateId =
     !hasRoute && config.preset.templateId === 'handDrawnRoute' ? TEMPLATE_ORDER[0] : config.preset.templateId
   const effectiveConfig: EditorConfig =
@@ -223,6 +230,7 @@ function EditorContent() {
                 onSelect={setSelectedId}
                 onChange={(elements) => setConfig({ ...config, custom: { elements } })}
                 scale={scale}
+                renderableTypes={renderableTypes}
               />
             )}
           </div>
@@ -246,6 +254,7 @@ function EditorContent() {
               config={config.custom}
               onChange={(custom) => setConfig({ ...config, custom })}
               hasRoute={hasRoute}
+              renderableTypes={renderableTypes}
               selectedId={selectedId}
               onSelect={setSelectedId}
               format={config.format}

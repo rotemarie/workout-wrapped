@@ -15,7 +15,9 @@ export function listCustomTemplates(): SavedCustomTemplate[] {
   const raw = localStorage.getItem(STORAGE_KEY)
   if (!raw) return []
   try {
-    return JSON.parse(raw) as SavedCustomTemplate[]
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+    return parsed as SavedCustomTemplate[]
   } catch {
     return []
   }
