@@ -1,9 +1,17 @@
 'use client'
 
-import type { CustomModeConfig, ElementType, CanvasElement, FontId } from '@/lib/types'
+import { useState } from 'react'
+import type { CustomModeConfig, ElementType, CanvasElement, FontId, CardFormat } from '@/lib/types'
 import { ELEMENT_ORDER, ELEMENT_LABELS, createDefaultElement, isStatElement } from '@/lib/canvas-elements'
 import { FONT_ORDER, FONTS } from '@/lib/fonts'
 import { Label, Toggle } from './ui'
+import {
+  listCustomTemplates,
+  saveCustomTemplate,
+  deleteCustomTemplate,
+  getCustomTemplate,
+  type SavedCustomTemplate,
+} from '@/lib/custom-templates'
 
 interface Props {
   config: CustomModeConfig
@@ -11,10 +19,32 @@ interface Props {
   hasRoute: boolean
   selectedId: string | null
   onSelect: (id: string | null) => void
+  format: CardFormat
 }
 
-export default function CustomControls({ config, onChange, hasRoute, selectedId, onSelect }: Props) {
+export default function CustomControls({ config, onChange, hasRoute, selectedId, onSelect, format }: Props) {
   const selected = config.elements.find((el) => el.id === selectedId) ?? null
+
+  const [templates, setTemplates] = useState<SavedCustomTemplate[]>(() => listCustomTemplates())
+
+  function handleSave() {
+    const name = window.prompt('Name this template:')
+    if (!name) return
+    saveCustomTemplate(name, format, config.elements)
+    setTemplates(listCustomTemplates())
+  }
+
+  function handleLoad(id: string) {
+    const tpl = getCustomTemplate(id)
+    if (!tpl) return
+    onChange({ elements: tpl.elements })
+    onSelect(null)
+  }
+
+  function handleDelete(id: string) {
+    deleteCustomTemplate(id)
+    setTemplates(listCustomTemplates())
+  }
 
   function isOn(type: ElementType) {
     return config.elements.some((el) => el.type === type)
@@ -147,6 +177,36 @@ export default function CustomControls({ config, onChange, hasRoute, selectedId,
           </div>
         </section>
       )}
+
+      <section className="flex flex-col gap-2 pt-3 border-t border-white/10">
+        <Label>My Templates</Label>
+        <button
+          onClick={handleSave}
+          className="w-full py-1.5 rounded-lg text-xs font-semibold border border-white/10 text-white/60 hover:border-white/30 transition-all"
+        >
+          Save current layout as template
+        </button>
+        {templates.length > 0 && (
+          <div className="flex flex-col gap-1.5 mt-1">
+            {templates.map((t) => (
+              <div key={t.id} className="flex items-center gap-2">
+                <button
+                  onClick={() => handleLoad(t.id)}
+                  className="flex-1 text-left text-xs text-white/70 hover:text-white truncate"
+                >
+                  {t.name}
+                </button>
+                <button
+                  onClick={() => handleDelete(t.id)}
+                  className="text-xs text-white/30 hover:text-red-400"
+                >
+                  Delete
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   )
 }

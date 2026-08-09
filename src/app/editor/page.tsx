@@ -248,6 +248,7 @@ function EditorContent() {
               hasRoute={hasRoute}
               selectedId={selectedId}
               onSelect={setSelectedId}
+              format={config.format}
             />
           ) : (
             <PresetControls
