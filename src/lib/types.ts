@@ -56,7 +56,7 @@ export interface TemplateProps {
 
 export type ElementType =
   | 'distance' | 'time' | 'pace' | 'elevation' | 'heartRate'
-  | 'calories' | 'cadence' | 'route' | 'nameDate'
+  | 'calories' | 'cadence' | 'route' | 'nameDate' | 'splits'
 
 export type FontId =
   | 'geistSans' | 'robotoSlab' | 'merriweather' | 'shadowsIntoLight' | 'indieFlower' | 'oswald'

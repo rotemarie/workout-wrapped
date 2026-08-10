@@ -6,6 +6,7 @@ import { FONTS } from '@/lib/fonts'
 import { getStatValue } from '@/lib/canvas-elements'
 import { getSportIcon, getSportLabel } from '@/lib/sport-utils'
 import { hexToRgba } from '@/lib/color-utils'
+import { computeSplitBars } from '@/lib/splits-utils'
 import RouteMap from './RouteMap'
 
 interface Props {
@@ -66,6 +67,28 @@ export default function CanvasRenderer({ activity, format, elements }: Props) {
                   {activity.name} · {dateLabel}
                 </div>
               </div>
+            </div>
+          )
+        }
+
+        if (el.type === 'splits') {
+          const splits = activity.splits ?? []
+          if (splits.length === 0) return null
+          const maxCount = Math.max(1, Math.floor(heightPx / 14))
+          const bars = computeSplitBars(splits, activity.sportType, maxCount)
+          const rowHeight = heightPx / bars.length
+          const fontSize = Math.max(9, Math.min(rowHeight * 0.45, 15))
+          return (
+            <div key={el.id} style={{ ...wrapperStyle, display: 'flex', flexDirection: 'column' }}>
+              {bars.map((bar) => (
+                <div key={bar.index} style={{ display: 'flex', alignItems: 'center', gap: '4%', height: rowHeight, flexShrink: 0 }}>
+                  <span style={{ fontSize, fontWeight: 700, flexShrink: 0, width: '10%' }}>{bar.index}</span>
+                  <span style={{ fontSize, fontWeight: 600, flexShrink: 0, width: '26%' }}>{bar.paceLabel}</span>
+                  <div style={{ flex: 1, height: Math.max(4, rowHeight * 0.35), borderRadius: 4, background: 'rgba(255,255,255,0.15)', overflow: 'hidden' }}>
+                    <div style={{ width: `${bar.widthPct}%`, height: '100%', borderRadius: 4, background: bar.isFastest ? '#FF6B35' : el.color }} />
+                  </div>
+                </div>
+              ))}
             </div>
           )
         }

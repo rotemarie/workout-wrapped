@@ -94,7 +94,9 @@ export default function CustomControls({ config, onChange, renderableTypes, sele
             const title = disabled
               ? type === 'route'
                 ? 'This activity has no GPS route data'
-                : 'This activity has no data for this stat'
+                : type === 'splits'
+                  ? 'This activity has no lap/split data'
+                  : 'This activity has no data for this stat'
               : undefined
             return (
               <div key={type} className="flex items-center justify-between" title={title}>

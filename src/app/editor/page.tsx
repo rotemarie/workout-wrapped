@@ -167,9 +167,11 @@ function EditorContent() {
   const scale = Math.min(1, maxPreviewH / height, 380 / width)
 
   const hasRoute = !!activity?.latlng?.length
+  const hasSplits = !!activity?.splits?.length
   const renderableTypes: Set<ElementType> = new Set(
     ELEMENT_ORDER.filter((type) => {
       if (type === 'route') return hasRoute
+      if (type === 'splits') return hasSplits
       if (type === 'nameDate') return true
       return getStatValue(type, activity) !== null
     })

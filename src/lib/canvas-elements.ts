@@ -2,7 +2,7 @@ import type { CanvasElement, ElementType, FontId, WorkoutActivity } from './type
 import { formatDistance, formatTime, formatPace, getPaceLabel, getPaceUnit } from './format-stats'
 
 export const ELEMENT_ORDER: ElementType[] = [
-  'nameDate', 'distance', 'time', 'pace', 'elevation', 'heartRate', 'calories', 'cadence', 'route',
+  'nameDate', 'distance', 'time', 'pace', 'elevation', 'heartRate', 'calories', 'cadence', 'route', 'splits',
 ]
 
 export const ELEMENT_LABELS: Record<ElementType, string> = {
@@ -15,6 +15,7 @@ export const ELEMENT_LABELS: Record<ElementType, string> = {
   calories: 'Calories',
   cadence: 'Cadence',
   route: 'Route Map',
+  splits: 'Splits',
 }
 
 export const STAT_ELEMENT_TYPES: ElementType[] = [
@@ -84,6 +85,9 @@ export function createDefaultElement(type: ElementType, existingCount: number): 
   }
   if (type === 'route') {
     return { ...base, xPct: 6, yPct: 14 + stagger, widthPct: 88, heightPct: 26 }
+  }
+  if (type === 'splits') {
+    return { ...base, xPct: 6, yPct: 60 + stagger, widthPct: 88, heightPct: 32 }
   }
   return {
     ...base,
