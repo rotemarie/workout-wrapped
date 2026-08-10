@@ -8,22 +8,30 @@ interface Props {
   templateId: TemplateId
   onChange: (templateId: TemplateId) => void
   hasRoute: boolean
+  hasSplits: boolean
 }
 
-export default function PresetControls({ templateId, onChange, hasRoute }: Props) {
+export default function PresetControls({ templateId, onChange, hasRoute, hasSplits }: Props) {
   return (
     <section>
       <Label>Template</Label>
       <div className="grid grid-cols-2 gap-2 mt-2">
         {TEMPLATE_ORDER.map((id) => {
           const tpl = TEMPLATES[id]
-          const disabled = id === 'handDrawnRoute' && !hasRoute
+          const needsRoute = id === 'handDrawnRoute' && !hasRoute
+          const needsSplits = (id === 'splitsBar' || id === 'paceCurve') && !hasSplits
+          const disabled = needsRoute || needsSplits
+          const title = needsRoute
+            ? 'This activity has no GPS route data'
+            : needsSplits
+              ? 'This activity has no lap/split data'
+              : undefined
           return (
             <button
               key={id}
               onClick={() => !disabled && onChange(id)}
               disabled={disabled}
-              title={disabled ? 'This activity has no GPS route data' : undefined}
+              title={title}
               className={`relative h-14 rounded-xl overflow-hidden border-2 flex items-center justify-center transition-all ${
                 templateId === id ? 'border-orange-500 scale-[1.02]' : 'border-transparent'
               } ${disabled ? 'opacity-30 cursor-not-allowed' : ''}`}

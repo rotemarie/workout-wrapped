@@ -266,6 +266,7 @@ function EditorContent() {
               templateId={effectiveTemplateId}
               onChange={(templateId) => setConfig({ ...config, preset: { templateId } })}
               hasRoute={hasRoute}
+              hasSplits={hasSplits}
             />
           )}
 
