@@ -9,9 +9,10 @@ interface Props {
   onChange: (templateId: TemplateId) => void
   hasRoute: boolean
   hasSplits: boolean
+  hasPaceCurveData: boolean
 }
 
-export default function PresetControls({ templateId, onChange, hasRoute, hasSplits }: Props) {
+export default function PresetControls({ templateId, onChange, hasRoute, hasSplits, hasPaceCurveData }: Props) {
   return (
     <section>
       <Label>Template</Label>
@@ -19,11 +20,12 @@ export default function PresetControls({ templateId, onChange, hasRoute, hasSpli
         {TEMPLATE_ORDER.map((id) => {
           const tpl = TEMPLATES[id]
           const needsRoute = id === 'handDrawnRoute' && !hasRoute
-          const needsSplits = (id === 'splitsBar' || id === 'paceCurve') && !hasSplits
-          const disabled = needsRoute || needsSplits
+          const needsSplitsBar = id === 'splitsBar' && !hasSplits
+          const needsPaceCurve = id === 'paceCurve' && !hasPaceCurveData
+          const disabled = needsRoute || needsSplitsBar || needsPaceCurve
           const title = needsRoute
             ? 'This activity has no GPS route data'
-            : needsSplits
+            : needsSplitsBar || needsPaceCurve
               ? 'This activity has no lap/split data'
               : undefined
           return (

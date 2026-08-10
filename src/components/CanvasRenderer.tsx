@@ -73,9 +73,9 @@ export default function CanvasRenderer({ activity, format, elements }: Props) {
 
         if (el.type === 'splits') {
           const splits = activity.splits ?? []
-          if (splits.length === 0) return null
           const maxCount = Math.max(1, Math.floor(heightPx / 14))
           const bars = computeSplitBars(splits, activity.sportType, maxCount)
+          if (bars.length === 0) return null
           const rowHeight = heightPx / bars.length
           const fontSize = Math.max(9, Math.min(rowHeight * 0.45, 15))
           return (

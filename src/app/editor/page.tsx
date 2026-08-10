@@ -13,6 +13,7 @@ import CustomControls from '@/components/editor/CustomControls'
 import CanvasEditor from '@/components/CanvasEditor'
 import { TEMPLATE_ORDER } from '@/lib/templates'
 import { createDefaultLayout, ELEMENT_ORDER, getStatValue } from '@/lib/canvas-elements'
+import { countUsableSplits } from '@/lib/splits-utils'
 
 const LOADING_CONFIG: EditorConfig = {
   mode: 'custom',
@@ -167,7 +168,9 @@ function EditorContent() {
   const scale = Math.min(1, maxPreviewH / height, 380 / width)
 
   const hasRoute = !!activity?.latlng?.length
-  const hasSplits = !!activity?.splits?.length
+  const usableSplitCount = countUsableSplits(activity?.splits)
+  const hasSplits = usableSplitCount > 0
+  const hasPaceCurveData = usableSplitCount >= 2
   const renderableTypes: Set<ElementType> = new Set(
     ELEMENT_ORDER.filter((type) => {
       if (type === 'route') return hasRoute
@@ -267,6 +270,7 @@ function EditorContent() {
               onChange={(templateId) => setConfig({ ...config, preset: { templateId } })}
               hasRoute={hasRoute}
               hasSplits={hasSplits}
+              hasPaceCurveData={hasPaceCurveData}
             />
           )}
 

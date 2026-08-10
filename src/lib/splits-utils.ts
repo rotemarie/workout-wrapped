@@ -10,8 +10,17 @@ export interface SplitBar {
 
 const MIN_BAR_WIDTH_PCT = 35
 
+export function filterUsableSplits(splits: Split[]): Split[] {
+  return splits.filter((s) => s.avgSpeed > 0)
+}
+
+export function countUsableSplits(splits: Split[] | undefined): number {
+  return filterUsableSplits(splits ?? []).length
+}
+
 export function computeSplitBars(splits: Split[], sportType: SportType, maxCount: number): SplitBar[] {
-  const capped = splits.slice(0, Math.max(0, maxCount))
+  const usable = filterUsableSplits(splits)
+  const capped = usable.slice(0, Math.max(0, maxCount))
   if (capped.length === 0) return []
 
   const speeds = capped.map((s) => s.avgSpeed)
@@ -33,13 +42,14 @@ export function computeSplitBars(splits: Split[], sportType: SportType, maxCount
 
 export function getPaceExtremes(
   splits: Split[],
-  sportType: SportType
+  sportType: SportType,
+  avgSpeed: number
 ): { slowestLabel: string; fastestLabel: string; avgLabel: string } | null {
-  if (splits.length === 0) return null
-  const speeds = splits.map((s) => s.avgSpeed)
+  const usable = filterUsableSplits(splits)
+  if (usable.length === 0) return null
+  const speeds = usable.map((s) => s.avgSpeed)
   const minSpeed = Math.min(...speeds)
   const maxSpeed = Math.max(...speeds)
-  const avgSpeed = speeds.reduce((a, b) => a + b, 0) / speeds.length
   const unit = getPaceUnit(sportType)
   return {
     slowestLabel: `${formatPace(minSpeed, sportType)}${unit}`,

@@ -3,15 +3,15 @@
 import type { TemplateProps } from '@/lib/types'
 import { CARD_SIZES } from '@/lib/types'
 import PaceCurve from '../PaceCurve'
-import { getPaceExtremes } from '@/lib/splits-utils'
+import { getPaceExtremes, filterUsableSplits } from '@/lib/splits-utils'
 
 export default function PaceCurveTemplate({ activity, format }: TemplateProps) {
   const { width } = CARD_SIZES[format]
-  const splits = activity.splits ?? []
-  const extremes = getPaceExtremes(splits, activity.sportType)
+  const usable = filterUsableSplits(activity.splits ?? [])
+  const extremes = getPaceExtremes(usable, activity.sportType, activity.avgSpeed)
   const curveH = format === 'story' ? 260 : 180
 
-  if (!extremes) return null
+  if (!extremes || usable.length < 2) return null
 
   return (
     <div
@@ -32,7 +32,7 @@ export default function PaceCurveTemplate({ activity, format }: TemplateProps) {
         Pace {extremes.avgLabel}
       </div>
       <div style={{ width: '100%', height: curveH, position: 'relative' }}>
-        <PaceCurve splits={splits} width={width - 48} height={curveH} color="#ffffff" />
+        <PaceCurve splits={usable} width={width - 48} height={curveH} color="#ffffff" />
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginTop: 12, fontSize: 18 }}>
         <span style={{ textShadow: '0 2px 10px rgba(0,0,0,0.6)' }}>min. {extremes.slowestLabel}</span>
