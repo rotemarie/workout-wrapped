@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Anton, Space_Mono, Playfair_Display, Caveat, Bebas_Neue, Oswald } from "next/font/google";
+import { Geist, Geist_Mono, Anton, Space_Mono, Playfair_Display, Caveat, Oswald, Roboto_Slab, Merriweather, Shadows_Into_Light, Indie_Flower } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -37,15 +37,33 @@ const caveat = Caveat({
   subsets: ["latin"],
 });
 
-const bebasNeue = Bebas_Neue({
-  variable: "--font-bebas-neue",
+const oswald = Oswald({
+  variable: "--font-oswald",
+  weight: ["400", "700"],
+  subsets: ["latin"],
+});
+
+const robotoSlab = Roboto_Slab({
+  variable: "--font-roboto-slab",
+  weight: ["400", "700"],
+  subsets: ["latin"],
+});
+
+const merriweather = Merriweather({
+  variable: "--font-merriweather",
+  weight: ["400", "700"],
+  subsets: ["latin"],
+});
+
+const shadowsIntoLight = Shadows_Into_Light({
+  variable: "--font-shadows-into-light",
   weight: "400",
   subsets: ["latin"],
 });
 
-const oswald = Oswald({
-  variable: "--font-oswald",
-  weight: ["400", "700"],
+const indieFlower = Indie_Flower({
+  variable: "--font-indie-flower",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -62,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} ${spaceMono.variable} ${playfair.variable} ${caveat.variable} ${bebasNeue.variable} ${oswald.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} ${spaceMono.variable} ${playfair.variable} ${caveat.variable} ${oswald.variable} ${robotoSlab.variable} ${merriweather.variable} ${shadowsIntoLight.variable} ${indieFlower.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

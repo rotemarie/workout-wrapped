@@ -51,7 +51,7 @@ export type ElementType =
   | 'calories' | 'cadence' | 'route' | 'nameDate'
 
 export type FontId =
-  | 'geistSans' | 'geistMono' | 'anton' | 'spaceMono' | 'playfair' | 'caveat' | 'bebasNeue' | 'oswald'
+  | 'geistSans' | 'robotoSlab' | 'merriweather' | 'shadowsIntoLight' | 'indieFlower' | 'oswald'
 
 export interface CanvasElement {
   id: string
