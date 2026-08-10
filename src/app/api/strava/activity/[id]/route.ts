@@ -43,6 +43,12 @@ export async function GET(
       source: 'strava',
       latlng: streams?.latlng?.data ?? undefined,
       altitude: streams?.altitude?.data ?? undefined,
+      splits: (activity.splits_metric ?? []).map((s: { split: number; distance: number; moving_time: number; average_speed: number }) => ({
+        index: s.split,
+        distanceMeters: s.distance,
+        movingTimeSeconds: s.moving_time,
+        avgSpeed: s.average_speed,
+      })),
     }
 
     return NextResponse.json(workout)

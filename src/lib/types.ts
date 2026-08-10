@@ -6,6 +6,13 @@ export type SportType =
   | 'Rowing' | 'Kayaking' | 'Skiing' | 'Snowboard'
   | 'Other'
 
+export interface Split {
+  index: number
+  distanceMeters: number
+  movingTimeSeconds: number
+  avgSpeed: number
+}
+
 export interface WorkoutActivity {
   id: string
   name: string
@@ -25,6 +32,7 @@ export interface WorkoutActivity {
   source: 'strava' | 'garmin'
   latlng?: [number, number][]
   altitude?: number[]
+  splits?: Split[]
 }
 
 export type CardFormat = 'story' | 'square' | 'post' | 'landscape' | 'pin'

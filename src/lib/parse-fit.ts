@@ -1,4 +1,4 @@
-import type { WorkoutActivity, SportType } from '@/lib/types'
+import type { WorkoutActivity, SportType, Split } from '@/lib/types'
 
 const SPORT_MAP: Record<string, SportType> = {
   running: 'Run',
@@ -40,6 +40,13 @@ export async function parseFitFile(buffer: Buffer<ArrayBuffer>, source: 'garmin'
       const laps = session.laps ?? []
       const records: FitData[] = laps.flatMap((l: FitData) => l.records ?? [])
 
+      const splits: Split[] = laps.map((l: FitData, i: number) => ({
+        index: i + 1,
+        distanceMeters: (l.total_distance as number) ?? 0,
+        movingTimeSeconds: (l.total_timer_time as number) ?? (l.total_elapsed_time as number) ?? 0,
+        avgSpeed: (l.avg_speed as number) ?? 0,
+      }))
+
       const latlng: [number, number][] = records
         .filter((r) => r.position_lat != null && r.position_long != null)
         .map((r) => [r.position_lat as number, r.position_long as number])
@@ -74,6 +81,7 @@ export async function parseFitFile(buffer: Buffer<ArrayBuffer>, source: 'garmin'
         source,
         latlng: latlng.length > 0 ? latlng : undefined,
         altitude: altitude.length > 0 ? altitude : undefined,
+        splits: splits.length > 0 ? splits : undefined,
       }
 
       resolve(workout)
