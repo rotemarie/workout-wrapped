@@ -185,7 +185,7 @@ function EditorContent() {
     config.mode === 'preset' ? { ...config, preset: { templateId: effectiveTemplateId } } : config
 
   return (
-    <main className="min-h-screen bg-[#0e0e0e] text-white flex flex-col">
+    <main className="h-screen bg-[#0e0e0e] text-white flex flex-col">
       {/* Top bar */}
       <div className="flex items-center gap-3 px-4 py-3 border-b border-white/8 flex-shrink-0">
         <Link
@@ -198,9 +198,9 @@ function EditorContent() {
       </div>
 
       {/* Main layout */}
-      <div className="flex flex-col lg:flex-row flex-1 overflow-hidden">
+      <div className="flex flex-col lg:flex-row flex-1 overflow-y-auto lg:overflow-hidden">
         {/* Preview */}
-        <div className="flex-1 flex items-center justify-center p-6 bg-[#0e0e0e]"
+        <div className="flex-1 shrink-0 lg:shrink flex items-center justify-center p-6 bg-[#0e0e0e]"
           style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0e0e0e 70%)' }}
         >
           {!config.backgroundImage && (

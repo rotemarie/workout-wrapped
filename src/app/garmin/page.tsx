@@ -59,10 +59,10 @@ export default function GarminPage() {
 
         {/* Instructions */}
         <div className="mb-6 p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-300 text-sm space-y-1.5">
-          <p className="font-semibold text-blue-200">How to export from Garmin Connect:</p>
+          <p className="font-semibold text-blue-200">How to get a .fit file:</p>
           <ol className="list-decimal list-inside space-y-1 text-blue-300/80">
-            <li>Open Garmin Connect and find your activity</li>
-            <li>Click the gear icon → Export to FIT</li>
+            <li>Easiest: from Strava, open the activity → the ••• menu → Export Original</li>
+            <li>Or from Garmin Connect: open the activity and look for an export/download option</li>
             <li>Upload the downloaded .fit file here</li>
           </ol>
         </div>
