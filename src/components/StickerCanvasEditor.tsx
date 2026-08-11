@@ -109,6 +109,7 @@ export default function StickerCanvasEditor({ format, stickers, selectedId, onSe
                       position: 'absolute',
                       top: -10,
                       right: -10,
+                      zIndex: 2, // must beat re-resizable's topRight handle (zIndex: 1), which occupies this exact spot
                       width: 22,
                       height: 22,
                       borderRadius: '50%',
