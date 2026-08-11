@@ -22,7 +22,7 @@ export default function PresetControls({ stickers, onChange, hasRoute, hasSplits
     if (isPlaced(id)) {
       onChange(stickers.filter((s) => s.templateId !== id))
     } else {
-      onChange([...stickers, createDefaultSticker(id, stickers.length)])
+      onChange([...stickers, createDefaultSticker(id, stickers)])
     }
   }
 
