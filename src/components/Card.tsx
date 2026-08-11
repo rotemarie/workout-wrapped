@@ -1,22 +1,22 @@
 'use client'
 
 import { forwardRef } from 'react'
-import type { WorkoutActivity, EditorConfig } from '@/lib/types'
+import type { WorkoutActivity, EditorConfig, TemplateId } from '@/lib/types'
 import { CARD_SIZES } from '@/lib/types'
-import { TEMPLATES } from '@/lib/templates'
 import CanvasRenderer from './CanvasRenderer'
+import StickerCanvasRenderer from './StickerCanvasRenderer'
 
 export { CARD_SIZES }
 
 interface Props {
   activity: WorkoutActivity
   config: EditorConfig
+  stickerRenderableIds: Set<TemplateId>
 }
 
-const Card = forwardRef<HTMLDivElement, Props>(({ activity, config }, ref) => {
+const Card = forwardRef<HTMLDivElement, Props>(({ activity, config, stickerRenderableIds }, ref) => {
   const { format, backgroundImage, mode } = config
   const { width, height } = CARD_SIZES[format]
-  const Template = mode === 'preset' ? TEMPLATES[config.preset.templateId].component : null
 
   const containerStyle: React.CSSProperties = {
     width,
@@ -44,8 +44,13 @@ const Card = forwardRef<HTMLDivElement, Props>(({ activity, config }, ref) => {
         />
       )}
       <div style={{ position: 'relative', zIndex: 1, width: '100%', height: '100%' }}>
-        {Template ? (
-          <Template activity={activity} format={format} />
+        {mode === 'preset' ? (
+          <StickerCanvasRenderer
+            activity={activity}
+            format={format}
+            stickers={config.preset.stickers}
+            renderableIds={stickerRenderableIds}
+          />
         ) : (
           <CanvasRenderer activity={activity} format={format} elements={config.custom.elements} />
         )}

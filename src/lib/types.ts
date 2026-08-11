@@ -79,8 +79,17 @@ export interface CustomModeConfig {
   elements: CanvasElement[]
 }
 
-export interface PresetModeConfig {
+export interface StickerElement {
+  id: string
   templateId: TemplateId
+  xPct: number
+  yPct: number
+  widthPct: number
+  zIndex: number
+}
+
+export interface PresetModeConfig {
+  stickers: StickerElement[]
 }
 
 export interface EditorConfig {

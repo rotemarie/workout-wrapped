@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useCallback, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
-import type { WorkoutActivity, EditorConfig, ElementType } from '@/lib/types'
+import type { WorkoutActivity, EditorConfig, ElementType, TemplateId } from '@/lib/types'
 import Card, { CARD_SIZES } from '@/components/Card'
 import FormatPicker from '@/components/editor/FormatPicker'
 import BackgroundControl from '@/components/editor/BackgroundControl'
@@ -19,7 +19,7 @@ const LOADING_CONFIG: EditorConfig = {
   mode: 'custom',
   format: 'story',
   custom: { elements: [] },
-  preset: { templateId: TEMPLATE_ORDER[0] },
+  preset: { stickers: [] },
 }
 
 function getDefaultConfig(activity: WorkoutActivity): EditorConfig {
@@ -28,7 +28,7 @@ function getDefaultConfig(activity: WorkoutActivity): EditorConfig {
     mode: 'custom',
     format: 'story',
     custom: { elements: createDefaultLayout(hasRoute) },
-    preset: { templateId: TEMPLATE_ORDER[0] },
+    preset: { stickers: [] },
   }
 }
 
@@ -179,10 +179,14 @@ function EditorContent() {
       return getStatValue(type, activity) !== null
     })
   )
-  const effectiveTemplateId =
-    !hasRoute && config.preset.templateId === 'handDrawnRoute' ? TEMPLATE_ORDER[0] : config.preset.templateId
-  const effectiveConfig: EditorConfig =
-    config.mode === 'preset' ? { ...config, preset: { templateId: effectiveTemplateId } } : config
+  const stickerRenderableIds: Set<TemplateId> = new Set(
+    TEMPLATE_ORDER.filter((id) => {
+      if (id === 'handDrawnRoute') return hasRoute
+      if (id === 'splitsBar') return hasSplits
+      if (id === 'paceCurve') return hasPaceCurveData
+      return true
+    })
+  )
 
   return (
     <main className="h-screen bg-[#0e0e0e] text-white flex flex-col">
@@ -226,7 +230,7 @@ function EditorContent() {
               boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
             }}
           >
-            <Card ref={cardRef} activity={activity} config={effectiveConfig} />
+            <Card ref={cardRef} activity={activity} config={config} stickerRenderableIds={stickerRenderableIds} />
             {config.mode === 'custom' && (
               <CanvasEditor
                 format={config.format}
@@ -266,8 +270,8 @@ function EditorContent() {
             />
           ) : (
             <PresetControls
-              templateId={effectiveTemplateId}
-              onChange={(templateId) => setConfig({ ...config, preset: { templateId } })}
+              stickers={config.preset.stickers}
+              onChange={(stickers) => setConfig({ ...config, preset: { stickers } })}
               hasRoute={hasRoute}
               hasSplits={hasSplits}
               hasPaceCurveData={hasPaceCurveData}
