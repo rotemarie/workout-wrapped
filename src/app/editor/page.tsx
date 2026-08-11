@@ -11,6 +11,7 @@ import ExportControls from '@/components/editor/ExportControls'
 import PresetControls from '@/components/editor/PresetControls'
 import CustomControls from '@/components/editor/CustomControls'
 import CanvasEditor from '@/components/CanvasEditor'
+import StickerCanvasEditor from '@/components/StickerCanvasEditor'
 import { TEMPLATE_ORDER } from '@/lib/templates'
 import { createDefaultLayout, ELEMENT_ORDER, getStatValue } from '@/lib/canvas-elements'
 import { countUsableSplits } from '@/lib/splits-utils'
@@ -44,6 +45,7 @@ function EditorContent() {
   const [config, setConfig] = useState<EditorConfig>(LOADING_CONFIG)
   const [exporting, setExporting] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [stickerSelectedId, setStickerSelectedId] = useState<string | null>(null)
   const cardRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -242,6 +244,17 @@ function EditorContent() {
                 renderableTypes={renderableTypes}
               />
             )}
+            {config.mode === 'preset' && (
+              <StickerCanvasEditor
+                format={config.format}
+                stickers={config.preset.stickers}
+                selectedId={stickerSelectedId}
+                onSelect={setStickerSelectedId}
+                onChange={(stickers) => setConfig({ ...config, preset: { stickers } })}
+                scale={scale}
+                renderableIds={stickerRenderableIds}
+              />
+            )}
           </div>
         </div>
 
@@ -275,6 +288,8 @@ function EditorContent() {
               hasRoute={hasRoute}
               hasSplits={hasSplits}
               hasPaceCurveData={hasPaceCurveData}
+              selectedId={stickerSelectedId}
+              onSelect={setStickerSelectedId}
             />
           )}
 
