@@ -40,6 +40,7 @@ export default function StickerCanvasEditor({ format, stickers, selectedId, onSe
             key={s.id}
             scale={scale}
             bounds="parent"
+            cancel=".sticker-remove-btn"
             lockAspectRatio={aspectRatio}
             size={{ width: boxWidth, height: boxHeight }}
             position={{ x: (s.xPct / 100) * width, y: (s.yPct / 100) * height }}
@@ -96,6 +97,7 @@ export default function StickerCanvasEditor({ format, stickers, selectedId, onSe
                   </span>
                   <button
                     type="button"
+                    className="sticker-remove-btn"
                     onClick={(e) => {
                       e.stopPropagation()
                       onChange(stickers.filter((st) => st.id !== s.id))
