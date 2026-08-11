@@ -76,23 +76,55 @@ export default function StickerCanvasEditor({ format, stickers, selectedId, onSe
               }}
             >
               {isSelected && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: -20,
-                    left: 0,
-                    fontSize: 10,
-                    fontWeight: 700,
-                    color: '#FF6B35',
-                    background: '#0e0e0e',
-                    padding: '2px 6px',
-                    borderRadius: 4,
-                    whiteSpace: 'nowrap',
-                    pointerEvents: 'none',
-                  }}
-                >
-                  {TEMPLATES[s.templateId].label}
-                </span>
+                <>
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: -20,
+                      left: 0,
+                      fontSize: 10,
+                      fontWeight: 700,
+                      color: '#FF6B35',
+                      background: '#0e0e0e',
+                      padding: '2px 6px',
+                      borderRadius: 4,
+                      whiteSpace: 'nowrap',
+                      pointerEvents: 'none',
+                    }}
+                  >
+                    {TEMPLATES[s.templateId].label}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      onChange(stickers.filter((st) => st.id !== s.id))
+                      onSelect(null)
+                    }}
+                    aria-label="Remove sticker"
+                    style={{
+                      position: 'absolute',
+                      top: -10,
+                      right: -10,
+                      width: 22,
+                      height: 22,
+                      borderRadius: '50%',
+                      background: '#FF6B35',
+                      color: '#ffffff',
+                      border: '2px solid #0e0e0e',
+                      fontSize: 13,
+                      fontWeight: 700,
+                      lineHeight: 1,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      cursor: 'pointer',
+                      padding: 0,
+                    }}
+                  >
+                    ×
+                  </button>
+                </>
               )}
             </div>
           </Rnd>
