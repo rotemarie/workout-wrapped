@@ -33,10 +33,17 @@ Board) use only fields always present on `WorkoutActivity` — `name`,
 `formatDistance`, `formatTime`, `formatPace`, `getPaceLabel` helpers
 (`src/lib/format-stats.ts`). **These 4 are never gated/disabled.**
 
-The 2 smooth-curve designs reuse the existing gates from their
-non-smooth counterparts:
-- Pace Curve (Smooth) → gated by `hasPaceCurveData` (same as Pace Curve)
-- Splits Bar (Smooth) → gated by `hasSplits` (same as Splits Bar)
+The 2 smooth-curve designs are both built on the `PaceCurve` chart
+component, which structurally needs ≥2 data points to draw a line — the
+same requirement Pace Curve already has. **Both are gated by
+`hasPaceCurveData` (`usableSplitCount >= 2`)**, not `hasSplits`
+(`usableSplitCount >= 1`), even though Splits Bar (Smooth) is a sibling of
+the bar-list Splits Bar (which only needs 1 split and is correctly gated
+by `hasSplits`). Gating Splits Bar (Smooth) by `hasSplits` would
+reintroduce the exact "enabled but renders nothing" bug already fixed
+once for Pace Curve during the splits-visualization plan — a single
+split lets the sticker be placed but the curve component still returns
+`null`.
 
 `src/app/editor/page.tsx`'s existing `stickerRenderableIds` construction
 needs the 2 new IDs added to the same conditional blocks that already add
@@ -132,7 +139,8 @@ smooth area chart (`<PaceCurve smooth filled />`) built from the same
 of small per-lap index ticks (`1 2 3 4 ...`) beneath the chart — replacing
 Splits Bar's discrete horizontal bar rows with one continuous curve while
 keeping the per-lap-index framing that makes it a "splits" view, not a
-"pace" view. Gated by `hasSplits`, same as Splits Bar. Preview swatch:
+"pace" view. Gated by `hasPaceCurveData` (see Data gating section above —
+not `hasSplits`, despite being a Splits Bar sibling). Preview swatch:
 `{ background: '#1a1a1a', color: '#FF6B35' }` (same as Splits Bar).
 
 ## Files touched
@@ -148,9 +156,15 @@ keeping the per-lap-index framing that makes it a "splits" view, not a
 - Create: `src/components/templates/DepartureBoardTemplate.tsx`
 - Create: `src/components/templates/PaceCurveSmoothTemplate.tsx`
 - Create: `src/components/templates/SplitsBarSmoothTemplate.tsx`
-- Modify: `src/app/editor/page.tsx` — add `paceCurveSmooth` to the
-  `hasPaceCurveData`-gated set, `splitsBarSmooth` to the `hasSplits`-gated
-  set, in `stickerRenderableIds`.
+- Modify: `src/app/editor/page.tsx` — add both `paceCurveSmooth` and
+  `splitsBarSmooth` to the `hasPaceCurveData`-gated set in
+  `stickerRenderableIds`.
+- Modify: `src/components/editor/PresetControls.tsx` — extend
+  `needsPaceCurve` to also cover `paceCurveSmooth` AND `splitsBarSmooth`
+  (both gated by `hasPaceCurveData`, per the correction above).
+  `needsSplitsBar` is unchanged — it still covers only the original
+  bar-list `splitsBar`, gated by `hasSplits`. This keeps the palette
+  swatch/tooltip disabled state consistent with `stickerRenderableIds`.
 
 ## Testing
 
