@@ -31,14 +31,14 @@ export default function PresetControls({
   }
 
   function handleSwatchClick(id: TemplateId, disabled: boolean) {
-    if (disabled) return
     if (isPlaced(id)) {
       onSelect(id)
-    } else {
-      const sticker = createDefaultSticker(id, stickers)
-      onChange([...stickers, sticker])
-      onSelect(sticker.id)
+      return
     }
+    if (disabled) return
+    const sticker = createDefaultSticker(id, stickers)
+    onChange([...stickers, sticker])
+    onSelect(sticker.id)
   }
 
   function removeSelected() {
@@ -85,7 +85,7 @@ export default function PresetControls({
               <button
                 key={id}
                 onClick={() => handleSwatchClick(id, disabled)}
-                disabled={disabled}
+                disabled={disabled && !placed}
                 title={title}
                 className={`relative h-14 rounded-xl overflow-hidden border-2 flex items-center justify-center transition-all ${
                   placed && selectedId === id

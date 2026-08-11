@@ -8,11 +8,12 @@ export function createDefaultSticker(templateId: TemplateId, stickers: StickerEl
   const templateIndex = TEMPLATE_ORDER.indexOf(templateId)
   const stagger = templateIndex * STAGGER_STEP
   const maxZ = Math.max(0, ...stickers.map((s) => s.zIndex))
+  const maxOffset = 100 - DEFAULT_WIDTH_PCT
   return {
     id: templateId,
     templateId,
-    xPct: 10 + stagger,
-    yPct: 10 + stagger,
+    xPct: Math.min(10 + stagger, maxOffset),
+    yPct: Math.min(10 + stagger, maxOffset),
     widthPct: DEFAULT_WIDTH_PCT,
     zIndex: maxZ + 1,
   }
