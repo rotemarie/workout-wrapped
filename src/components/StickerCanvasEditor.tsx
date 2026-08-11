@@ -98,6 +98,7 @@ export default function StickerCanvasEditor({ format, stickers, selectedId, onSe
                   <button
                     type="button"
                     className="sticker-remove-btn"
+                    onMouseDown={(e) => e.stopPropagation()}
                     onClick={(e) => {
                       e.stopPropagation()
                       onChange(stickers.filter((st) => st.id !== s.id))
