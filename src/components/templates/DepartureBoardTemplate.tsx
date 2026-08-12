@@ -8,7 +8,9 @@ export default function DepartureBoardTemplate({ activity, format }: TemplatePro
   const rows: { label: string; value: string }[] = [
     { label: 'DESTINATION', value: `${dist.value} ${dist.unit}` },
     { label: 'DURATION', value: formatTime(activity.movingTime) },
-    { label: 'PACE', value: `${formatPace(activity.avgSpeed, activity.sportType)}${getPaceUnit(activity.sportType)}` },
+    ...(activity.avgSpeed > 0
+      ? [{ label: 'PACE', value: `${formatPace(activity.avgSpeed, activity.sportType)}${getPaceUnit(activity.sportType)}` }]
+      : []),
     { label: 'STATUS', value: 'COMPLETE' },
   ]
 

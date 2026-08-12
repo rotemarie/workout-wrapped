@@ -70,7 +70,7 @@ export default function StreetNameSignTemplate({ activity, format }: TemplatePro
           letterSpacing: '0.03em',
         }}
       >
-        {dist.value} {dist.unit} · {pace}{paceUnit}
+        {activity.avgSpeed > 0 ? `${dist.value} ${dist.unit} · ${pace}${paceUnit}` : `${dist.value} ${dist.unit}`}
       </div>
     </div>
   )

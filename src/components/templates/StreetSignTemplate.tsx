@@ -42,10 +42,12 @@ export default function StreetSignTemplate({ activity, format }: TemplateProps) 
         <span>→</span>
         <span>{dist.value} {dist.unit}</span>
       </div>
-      <div style={{ ...plateStyle, fontSize }}>
-        <span>⏱</span>
-        <span>{pace}{paceUnit}</span>
-      </div>
+      {activity.avgSpeed > 0 && (
+        <div style={{ ...plateStyle, fontSize }}>
+          <span>⏱</span>
+          <span>{pace}{paceUnit}</span>
+        </div>
+      )}
     </div>
   )
 }
