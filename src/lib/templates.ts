@@ -13,6 +13,7 @@ import StreetNameSignTemplate from '@/components/templates/StreetNameSignTemplat
 import SubwayLineTemplate from '@/components/templates/SubwayLineTemplate'
 import DepartureBoardTemplate from '@/components/templates/DepartureBoardTemplate'
 import PaceCurveSmoothTemplate from '@/components/templates/PaceCurveSmoothTemplate'
+import SplitsBarSmoothTemplate from '@/components/templates/SplitsBarSmoothTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -35,6 +36,7 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
   subwayLine: { id: 'subwayLine', label: 'Subway Line', previewSwatch: { background: '#1a1a1a', color: '#FF6B35' }, component: SubwayLineTemplate },
   departureBoard: { id: 'departureBoard', label: 'Departure Board', previewSwatch: { background: '#0d0d14', color: '#f4c430' }, component: DepartureBoardTemplate },
   paceCurveSmooth: { id: 'paceCurveSmooth', label: 'Pace Curve (Smooth)', previewSwatch: { background: '#2a2a2a', color: '#ffffff' }, component: PaceCurveSmoothTemplate },
+  splitsBarSmooth: { id: 'splitsBarSmooth', label: 'Splits Bar (Smooth)', previewSwatch: { background: '#1a1a1a', color: '#FF6B35' }, component: SplitsBarSmoothTemplate },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth']
+export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth']
