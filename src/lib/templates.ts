@@ -8,6 +8,12 @@ import IosWidgetTemplate from '@/components/templates/IosWidgetTemplate'
 import HandDrawnRouteTemplate from '@/components/templates/HandDrawnRouteTemplate'
 import SplitsBarTemplate from '@/components/templates/SplitsBarTemplate'
 import PaceCurveTemplate from '@/components/templates/PaceCurveTemplate'
+import StreetSignTemplate from '@/components/templates/StreetSignTemplate'
+import StreetNameSignTemplate from '@/components/templates/StreetNameSignTemplate'
+import SubwayLineTemplate from '@/components/templates/SubwayLineTemplate'
+import DepartureBoardTemplate from '@/components/templates/DepartureBoardTemplate'
+import PaceCurveSmoothTemplate from '@/components/templates/PaceCurveSmoothTemplate'
+import SplitsBarSmoothTemplate from '@/components/templates/SplitsBarSmoothTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -25,6 +31,12 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
   handDrawnRoute: { id: 'handDrawnRoute', label: 'Hand-drawn Route', previewSwatch: { background: '#2a2a2a', color: '#ffffff' }, component: HandDrawnRouteTemplate },
   splitsBar: { id: 'splitsBar', label: 'Splits Bar', previewSwatch: { background: '#1a1a1a', color: '#FF6B35' }, component: SplitsBarTemplate },
   paceCurve: { id: 'paceCurve', label: 'Pace Curve', previewSwatch: { background: '#2a2a2a', color: '#ffffff' }, component: PaceCurveTemplate },
+  streetSign: { id: 'streetSign', label: 'Street Sign', previewSwatch: { background: '#1B5E20', color: '#ffffff' }, component: StreetSignTemplate },
+  streetNameSign: { id: 'streetNameSign', label: 'Street Name Sign', previewSwatch: { background: '#1B5E20', color: '#ffffff' }, component: StreetNameSignTemplate },
+  subwayLine: { id: 'subwayLine', label: 'Subway Line', previewSwatch: { background: '#1a1a1a', color: '#FF6B35' }, component: SubwayLineTemplate },
+  departureBoard: { id: 'departureBoard', label: 'Departure Board', previewSwatch: { background: '#0d0d14', color: '#f4c430' }, component: DepartureBoardTemplate },
+  paceCurveSmooth: { id: 'paceCurveSmooth', label: 'Pace Curve (Smooth)', previewSwatch: { background: '#2a2a2a', color: '#ffffff' }, component: PaceCurveSmoothTemplate },
+  splitsBarSmooth: { id: 'splitsBarSmooth', label: 'Splits Bar (Smooth)', previewSwatch: { background: '#1a1a1a', color: '#FF6B35' }, component: SplitsBarSmoothTemplate },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve']
+export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth']
