@@ -10,6 +10,7 @@ import SplitsBarTemplate from '@/components/templates/SplitsBarTemplate'
 import PaceCurveTemplate from '@/components/templates/PaceCurveTemplate'
 import StreetSignTemplate from '@/components/templates/StreetSignTemplate'
 import StreetNameSignTemplate from '@/components/templates/StreetNameSignTemplate'
+import SubwayLineTemplate from '@/components/templates/SubwayLineTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -29,6 +30,7 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
   paceCurve: { id: 'paceCurve', label: 'Pace Curve', previewSwatch: { background: '#2a2a2a', color: '#ffffff' }, component: PaceCurveTemplate },
   streetSign: { id: 'streetSign', label: 'Street Sign', previewSwatch: { background: '#1B5E20', color: '#ffffff' }, component: StreetSignTemplate },
   streetNameSign: { id: 'streetNameSign', label: 'Street Name Sign', previewSwatch: { background: '#1B5E20', color: '#ffffff' }, component: StreetNameSignTemplate },
+  subwayLine: { id: 'subwayLine', label: 'Subway Line', previewSwatch: { background: '#1a1a1a', color: '#FF6B35' }, component: SubwayLineTemplate },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign']
+export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine']
