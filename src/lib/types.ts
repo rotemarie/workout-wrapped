@@ -47,7 +47,7 @@ export const CARD_SIZES: Record<CardFormat, { width: number; height: number; lab
 
 export const FORMAT_ORDER: CardFormat[] = ['story', 'square', 'post', 'landscape', 'pin']
 
-export type TemplateId = 'boldHeadline' | 'receipt' | 'retroLcd' | 'editorialBanner' | 'iosWidget' | 'handDrawnRoute' | 'splitsBar' | 'paceCurve' | 'streetSign' | 'streetNameSign' | 'subwayLine' | 'departureBoard'
+export type TemplateId = 'boldHeadline' | 'receipt' | 'retroLcd' | 'editorialBanner' | 'iosWidget' | 'handDrawnRoute' | 'splitsBar' | 'paceCurve' | 'streetSign' | 'streetNameSign' | 'subwayLine' | 'departureBoard' | 'paceCurveSmooth'
 
 export interface TemplateProps {
   activity: WorkoutActivity

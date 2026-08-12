@@ -73,7 +73,7 @@ export default function PresetControls({
             const tpl = TEMPLATES[id]
             const needsRoute = id === 'handDrawnRoute' && !hasRoute
             const needsSplitsBar = id === 'splitsBar' && !hasSplits
-            const needsPaceCurve = id === 'paceCurve' && !hasPaceCurveData
+            const needsPaceCurve = (id === 'paceCurve' || id === 'paceCurveSmooth') && !hasPaceCurveData
             const disabled = needsRoute || needsSplitsBar || needsPaceCurve
             const placed = isPlaced(id)
             const title = needsRoute
