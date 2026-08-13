@@ -15,6 +15,7 @@ import DepartureBoardTemplate from '@/components/templates/DepartureBoardTemplat
 import PaceCurveSmoothTemplate from '@/components/templates/PaceCurveSmoothTemplate'
 import SplitsBarSmoothTemplate from '@/components/templates/SplitsBarSmoothTemplate'
 import KudosHeartPillTemplate from '@/components/templates/KudosHeartPillTemplate'
+import LuggageTagTicketTemplate from '@/components/templates/LuggageTagTicketTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -39,6 +40,7 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
   paceCurveSmooth: { id: 'paceCurveSmooth', label: 'Pace Curve (Smooth)', previewSwatch: { background: '#2a2a2a', color: '#ffffff' }, component: PaceCurveSmoothTemplate },
   splitsBarSmooth: { id: 'splitsBarSmooth', label: 'Splits Bar (Smooth)', previewSwatch: { background: '#1a1a1a', color: '#FF6B35' }, component: SplitsBarSmoothTemplate },
   kudosHeartPill: { id: 'kudosHeartPill', label: 'Kudos Heart', previewSwatch: { background: '#FF3B5C', color: '#ffffff' }, component: KudosHeartPillTemplate },
+  luggageTagTicket: { id: 'luggageTagTicket', label: 'Luggage Tag', previewSwatch: { background: '#ffffff', color: '#1a1a1a' }, component: LuggageTagTicketTemplate },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth', 'kudosHeartPill']
+export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth', 'kudosHeartPill', 'luggageTagTicket']
