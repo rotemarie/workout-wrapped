@@ -20,6 +20,7 @@ import StatStepperWidgetTemplate from '@/components/templates/StatStepperWidgetT
 import NutritionFactsLabelTemplate from '@/components/templates/NutritionFactsLabelTemplate'
 import NativeAppCardTemplate from '@/components/templates/NativeAppCardTemplate'
 import PressMastheadCardTemplate from '@/components/templates/PressMastheadCardTemplate'
+import CalendarDayWidgetTemplate from '@/components/templates/CalendarDayWidgetTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -49,6 +50,7 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
   nutritionFactsLabel: { id: 'nutritionFactsLabel', label: 'Nutrition Facts', previewSwatch: { background: '#ffffff', color: '#1a1a1a' }, component: NutritionFactsLabelTemplate },
   nativeAppCard: { id: 'nativeAppCard', label: 'Native App Card', previewSwatch: { background: '#ffffff', color: '#1a1a1a' }, component: NativeAppCardTemplate },
   pressMastheadCard: { id: 'pressMastheadCard', label: 'Press Masthead', previewSwatch: { background: '#E63946', color: '#ffffff' }, component: PressMastheadCardTemplate },
+  calendarDayWidget: { id: 'calendarDayWidget', label: 'Calendar Day', previewSwatch: { background: '#ffffff', color: '#1a1a1a' }, component: CalendarDayWidgetTemplate },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth', 'kudosHeartPill', 'luggageTagTicket', 'statStepperWidget', 'nutritionFactsLabel', 'nativeAppCard', 'pressMastheadCard']
+export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth', 'kudosHeartPill', 'luggageTagTicket', 'statStepperWidget', 'nutritionFactsLabel', 'nativeAppCard', 'pressMastheadCard', 'calendarDayWidget']
