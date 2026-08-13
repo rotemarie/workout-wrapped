@@ -6,15 +6,17 @@ import { getSportLabel } from '@/lib/sport-utils'
 
 const SCRIM = 'radial-gradient(circle at 50% 40%, rgba(30,30,30,0.55), rgba(5,5,5,0.75))'
 
+// Side-profile silhouette, head at the right, fully contained within the grid
+// (earlier version's head touched the top edge and read as cropped).
 const DINO_PIXELS = [
-  '00111100',
-  '00111111',
-  '00111110',
-  '01111100',
-  '11111100',
-  '11111000',
-  '00110000',
-  '00110000',
+  '00000000000110',
+  '00000000001111',
+  '00000000111111',
+  '00000001111111',
+  '11111111111111',
+  '11111111111110',
+  '00110000001100',
+  '00110000001100',
 ]
 
 export default function DinoEasterEggTemplate({ activity, format }: TemplateProps) {
@@ -24,7 +26,7 @@ export default function DinoEasterEggTemplate({ activity, format }: TemplateProp
 
   return (
     <div style={{ height: '100%', background: SCRIM, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 24px', boxSizing: 'border-box' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(8, 4px)', gridTemplateRows: 'repeat(8, 4px)', marginBottom: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(14, 4px)', gridTemplateRows: 'repeat(8, 4px)', marginBottom: 16 }}>
         {DINO_PIXELS.flatMap((row, y) =>
           row.split('').map((cell, x) => (
             <div key={`${x}-${y}`} style={{ gridColumn: x + 1, gridRow: y + 1, background: cell === '1' ? '#fff' : 'transparent' }} />

@@ -1,10 +1,11 @@
 'use client'
 
 import type { TemplateProps } from '@/lib/types'
-import { formatDistance } from '@/lib/format-stats'
+import { formatDistance, formatTime } from '@/lib/format-stats'
 
 export default function KudosHeartPillTemplate({ activity }: TemplateProps) {
   const dist = formatDistance(activity.distance)
+  const time = formatTime(activity.movingTime)
 
   return (
     <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, boxSizing: 'border-box' }}>
@@ -21,7 +22,7 @@ export default function KudosHeartPillTemplate({ activity }: TemplateProps) {
       >
         <span style={{ color: '#ffffff', fontSize: 20 }}>♥</span>
         <span style={{ color: '#ffffff', fontSize: 22, fontWeight: 800 }}>
-          {dist.value}{dist.unit}
+          {dist.value}{dist.unit} · {time}
         </span>
       </div>
     </div>
