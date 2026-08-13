@@ -2,6 +2,7 @@
 
 import type { TemplateProps } from '@/lib/types'
 import { formatDistance, formatTime, formatPace, getPaceUnit, formatElevation } from '@/lib/format-stats'
+import { getSportLabel } from '@/lib/sport-utils'
 
 const SCRIM = 'radial-gradient(circle at 50% 40%, rgba(30,30,30,0.55), rgba(5,5,5,0.75))'
 
@@ -35,7 +36,7 @@ export default function DinoEasterEggTemplate({ activity, format }: TemplateProp
       </div>
       <div style={{ color: '#fff', fontSize: 14, marginTop: 10, opacity: 0.85 }}>Try</div>
       <ul style={{ color: '#fff', fontSize: 14, marginTop: 6, paddingLeft: 18, lineHeight: 1.7, textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
-        <li>Run for {formatTime(activity.movingTime)}</li>
+        <li>{getSportLabel(activity.sportType)} for {formatTime(activity.movingTime)}</li>
         <li>Pace {pace}{paceUnit}</li>
         <li>{formatElevation(activity.totalElevationGain)} climbed</li>
       </ul>

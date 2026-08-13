@@ -7,8 +7,9 @@ import { getSportIcon } from '@/lib/sport-utils'
 export default function InstagramPostCardTemplate({ activity, format }: TemplateProps) {
   const pace = formatPace(activity.avgSpeed, activity.sportType)
   const paceUnit = getPaceUnit(activity.sportType)
-  const likeCount = activity.calories ?? Math.round(activity.totalElevationGain)
-  const likeLabel = activity.calories ? 'calories' : 'm elevation'
+  const hasCalories = activity.calories !== undefined
+  const likeCount = hasCalories ? activity.calories : Math.round(activity.totalElevationGain)
+  const likeLabel = hasCalories ? 'calories' : 'm elevation'
   const dateLabel = new Date(activity.startDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 
   return (

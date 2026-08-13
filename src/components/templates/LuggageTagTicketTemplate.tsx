@@ -31,12 +31,12 @@ export default function LuggageTagTicketTemplate({ activity, format }: TemplateP
             <span>PACE {pace}{paceUnit}</span>
             <span>{startTime}</span>
           </div>
-          {activity.avgHeartRate && (
+          {activity.avgHeartRate ? (
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: '#555' }}>
               <span>HEART RATE {activity.avgHeartRate}</span>
               <span>DURATION {Math.round(activity.movingTime / 60)}m</span>
             </div>
-          )}
+          ) : null}
           <div style={{ textAlign: 'center', padding: '10px 0' }}>
             <div style={{ fontSize: 15, fontWeight: 700, color: '#1a1a1a' }}>{getSportCode(activity.sportType)}</div>
             <div style={{ fontSize: format === 'story' ? 30 : 24, fontWeight: 800, color: '#1a1a1a' }}>

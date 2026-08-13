@@ -28,7 +28,7 @@ export default function HalftoneHeadlineTemplate({ activity, format }: TemplateP
       <div style={{ display: 'flex', gap: 18, marginTop: 12, color: '#fff', fontWeight: 700, fontSize: 16, textShadow: '0 2px 10px rgba(0,0,0,0.6)' }}>
         <span>{pace}{paceUnit}</span>
         <span>{formatTime(activity.movingTime)}</span>
-        {activity.avgHeartRate && <span>{activity.avgHeartRate}bpm</span>}
+        {activity.avgHeartRate ? <span>{activity.avgHeartRate}bpm</span> : null}
       </div>
     </div>
   )

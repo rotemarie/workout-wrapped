@@ -29,7 +29,7 @@ export default function StatStepperWidgetTemplate({ activity, format }: Template
         <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{ fontSize: 14, color: '#333' }}>✓ {pace}{paceUnit}</div>
           <div style={{ fontSize: 14, color: '#333' }}>✓ {time}</div>
-          {activity.avgHeartRate && <div style={{ fontSize: 14, color: '#333' }}>✓ {activity.avgHeartRate}bpm</div>}
+          {activity.avgHeartRate ? <div style={{ fontSize: 14, color: '#333' }}>✓ {activity.avgHeartRate}bpm</div> : null}
         </div>
       </div>
     </div>
