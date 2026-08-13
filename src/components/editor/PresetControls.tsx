@@ -71,7 +71,7 @@ export default function PresetControls({
         <div className="grid grid-cols-2 gap-2 mt-2">
           {TEMPLATE_ORDER.map((id) => {
             const tpl = TEMPLATES[id]
-            const needsRoute = id === 'handDrawnRoute' && !hasRoute
+            const needsRoute = (id === 'handDrawnRoute' || id === 'airdropShareSheet') && !hasRoute
             const needsSplitsBar = (id === 'splitsBar' || id === 'photoBarChart') && !hasSplits
             const needsPaceCurve = (id === 'paceCurve' || id === 'paceCurveSmooth' || id === 'splitsBarSmooth') && !hasPaceCurveData
             const disabled = needsRoute || needsSplitsBar || needsPaceCurve

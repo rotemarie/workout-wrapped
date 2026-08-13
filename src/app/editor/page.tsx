@@ -183,7 +183,7 @@ function EditorContent() {
   )
   const stickerRenderableIds: Set<TemplateId> = new Set(
     TEMPLATE_ORDER.filter((id) => {
-      if (id === 'handDrawnRoute') return hasRoute
+      if (id === 'handDrawnRoute' || id === 'airdropShareSheet') return hasRoute
       if (id === 'splitsBar' || id === 'photoBarChart') return hasSplits
       if (id === 'paceCurve' || id === 'paceCurveSmooth' || id === 'splitsBarSmooth') return hasPaceCurveData
       return true
