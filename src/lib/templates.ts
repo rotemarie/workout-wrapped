@@ -27,6 +27,7 @@ import DigitalTimeWidgetTemplate from '@/components/templates/DigitalTimeWidgetT
 import PollCardTemplate from '@/components/templates/PollCardTemplate'
 import PillToolbarPinTemplate from '@/components/templates/PillToolbarPinTemplate'
 import HalftoneHeadlineTemplate from '@/components/templates/HalftoneHeadlineTemplate'
+import SubwayBadgeRowTemplate from '@/components/templates/SubwayBadgeRowTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -63,6 +64,7 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
   pollCard: { id: 'pollCard', label: 'Poll Card', previewSwatch: { background: '#0a0a0a', color: '#ffffff' }, component: PollCardTemplate },
   pillToolbarPin: { id: 'pillToolbarPin', label: 'Pill Toolbar', previewSwatch: { background: '#2a2a2a', color: '#ffffff' }, component: PillToolbarPinTemplate },
   halftoneHeadline: { id: 'halftoneHeadline', label: 'Halftone Headline', previewSwatch: { background: '#2a2a2a', color: '#ffffff' }, component: HalftoneHeadlineTemplate },
+  subwayBadgeRow: { id: 'subwayBadgeRow', label: 'Subway Badges', previewSwatch: { background: '#1a1a1a', color: '#ffffff' }, component: SubwayBadgeRowTemplate },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth', 'kudosHeartPill', 'luggageTagTicket', 'statStepperWidget', 'nutritionFactsLabel', 'nativeAppCard', 'pressMastheadCard', 'calendarDayWidget', 'notificationBanner', 'boardingPassTicket', 'digitalTimeWidget', 'pollCard', 'pillToolbarPin', 'halftoneHeadline']
+export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth', 'kudosHeartPill', 'luggageTagTicket', 'statStepperWidget', 'nutritionFactsLabel', 'nativeAppCard', 'pressMastheadCard', 'calendarDayWidget', 'notificationBanner', 'boardingPassTicket', 'digitalTimeWidget', 'pollCard', 'pillToolbarPin', 'halftoneHeadline', 'subwayBadgeRow']

@@ -47,7 +47,7 @@ export const CARD_SIZES: Record<CardFormat, { width: number; height: number; lab
 
 export const FORMAT_ORDER: CardFormat[] = ['story', 'square', 'post', 'landscape', 'pin']
 
-export type TemplateId = 'boldHeadline' | 'receipt' | 'retroLcd' | 'editorialBanner' | 'iosWidget' | 'handDrawnRoute' | 'splitsBar' | 'paceCurve' | 'streetSign' | 'streetNameSign' | 'subwayLine' | 'departureBoard' | 'paceCurveSmooth' | 'splitsBarSmooth' | 'kudosHeartPill' | 'luggageTagTicket' | 'statStepperWidget' | 'nutritionFactsLabel' | 'nativeAppCard' | 'pressMastheadCard' | 'calendarDayWidget' | 'notificationBanner' | 'boardingPassTicket' | 'digitalTimeWidget' | 'pollCard' | 'pillToolbarPin' | 'halftoneHeadline'
+export type TemplateId = 'boldHeadline' | 'receipt' | 'retroLcd' | 'editorialBanner' | 'iosWidget' | 'handDrawnRoute' | 'splitsBar' | 'paceCurve' | 'streetSign' | 'streetNameSign' | 'subwayLine' | 'departureBoard' | 'paceCurveSmooth' | 'splitsBarSmooth' | 'kudosHeartPill' | 'luggageTagTicket' | 'statStepperWidget' | 'nutritionFactsLabel' | 'nativeAppCard' | 'pressMastheadCard' | 'calendarDayWidget' | 'notificationBanner' | 'boardingPassTicket' | 'digitalTimeWidget' | 'pollCard' | 'pillToolbarPin' | 'halftoneHeadline' | 'subwayBadgeRow'
 
 export interface TemplateProps {
   activity: WorkoutActivity
