@@ -21,6 +21,7 @@ import NutritionFactsLabelTemplate from '@/components/templates/NutritionFactsLa
 import NativeAppCardTemplate from '@/components/templates/NativeAppCardTemplate'
 import PressMastheadCardTemplate from '@/components/templates/PressMastheadCardTemplate'
 import CalendarDayWidgetTemplate from '@/components/templates/CalendarDayWidgetTemplate'
+import NotificationBannerTemplate from '@/components/templates/NotificationBannerTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -51,6 +52,7 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
   nativeAppCard: { id: 'nativeAppCard', label: 'Native App Card', previewSwatch: { background: '#ffffff', color: '#1a1a1a' }, component: NativeAppCardTemplate },
   pressMastheadCard: { id: 'pressMastheadCard', label: 'Press Masthead', previewSwatch: { background: '#E63946', color: '#ffffff' }, component: PressMastheadCardTemplate },
   calendarDayWidget: { id: 'calendarDayWidget', label: 'Calendar Day', previewSwatch: { background: '#ffffff', color: '#1a1a1a' }, component: CalendarDayWidgetTemplate },
+  notificationBanner: { id: 'notificationBanner', label: 'Notification', previewSwatch: { background: '#3c3c46', color: '#ffffff' }, component: NotificationBannerTemplate },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth', 'kudosHeartPill', 'luggageTagTicket', 'statStepperWidget', 'nutritionFactsLabel', 'nativeAppCard', 'pressMastheadCard', 'calendarDayWidget']
+export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth', 'kudosHeartPill', 'luggageTagTicket', 'statStepperWidget', 'nutritionFactsLabel', 'nativeAppCard', 'pressMastheadCard', 'calendarDayWidget', 'notificationBanner']
