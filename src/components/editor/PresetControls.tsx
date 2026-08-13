@@ -73,7 +73,7 @@ export default function PresetControls({
             const tpl = TEMPLATES[id]
             const needsRoute = (id === 'handDrawnRoute' || id === 'airdropShareSheet') && !hasRoute
             const needsSplitsBar = (id === 'splitsBar' || id === 'photoBarChart') && !hasSplits
-            const needsPaceCurve = (id === 'paceCurve' || id === 'paceCurveSmooth' || id === 'splitsBarSmooth') && !hasPaceCurveData
+            const needsPaceCurve = (id === 'paceCurve' || id === 'paceCurveSmooth' || id === 'splitsBarSmooth' || id === 'squigglePaceLine') && !hasPaceCurveData
             const disabled = needsRoute || needsSplitsBar || needsPaceCurve
             const placed = isPlaced(id)
             const title = needsRoute

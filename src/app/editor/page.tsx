@@ -185,7 +185,7 @@ function EditorContent() {
     TEMPLATE_ORDER.filter((id) => {
       if (id === 'handDrawnRoute' || id === 'airdropShareSheet') return hasRoute
       if (id === 'splitsBar' || id === 'photoBarChart') return hasSplits
-      if (id === 'paceCurve' || id === 'paceCurveSmooth' || id === 'splitsBarSmooth') return hasPaceCurveData
+      if (id === 'paceCurve' || id === 'paceCurveSmooth' || id === 'splitsBarSmooth' || id === 'squigglePaceLine') return hasPaceCurveData
       return true
     })
   )

@@ -32,6 +32,7 @@ import DinoEasterEggTemplate from '@/components/templates/DinoEasterEggTemplate'
 import InstagramPostCardTemplate from '@/components/templates/InstagramPostCardTemplate'
 import PhotoBarChartTemplate from '@/components/templates/PhotoBarChartTemplate'
 import AirdropShareSheetTemplate from '@/components/templates/AirdropShareSheetTemplate'
+import SquigglePaceLineTemplate from '@/components/templates/SquigglePaceLineTemplate'
 
 export interface TemplateDefinition {
   id: TemplateId
@@ -73,6 +74,7 @@ export const TEMPLATES: Record<TemplateId, TemplateDefinition> = {
   instagramPostCard: { id: 'instagramPostCard', label: 'Instagram Post', previewSwatch: { background: '#ffffff', color: '#1a1a1a' }, component: InstagramPostCardTemplate },
   photoBarChart: { id: 'photoBarChart', label: 'Photo Bar Chart', previewSwatch: { background: '#1a1a1a', color: '#FF6B35' }, component: PhotoBarChartTemplate },
   airdropShareSheet: { id: 'airdropShareSheet', label: 'AirDrop Sheet', previewSwatch: { background: '#ffffff', color: '#1a1a1a' }, component: AirdropShareSheetTemplate },
+  squigglePaceLine: { id: 'squigglePaceLine', label: 'Squiggle Pace Line', previewSwatch: { background: '#2a2a2a', color: '#ffffff' }, component: SquigglePaceLineTemplate },
 }
 
-export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth', 'kudosHeartPill', 'luggageTagTicket', 'statStepperWidget', 'nutritionFactsLabel', 'nativeAppCard', 'pressMastheadCard', 'calendarDayWidget', 'notificationBanner', 'boardingPassTicket', 'digitalTimeWidget', 'pollCard', 'pillToolbarPin', 'halftoneHeadline', 'subwayBadgeRow', 'dinoEasterEgg', 'instagramPostCard', 'photoBarChart', 'airdropShareSheet']
+export const TEMPLATE_ORDER: TemplateId[] = ['boldHeadline', 'receipt', 'retroLcd', 'editorialBanner', 'iosWidget', 'handDrawnRoute', 'splitsBar', 'paceCurve', 'streetSign', 'streetNameSign', 'subwayLine', 'departureBoard', 'paceCurveSmooth', 'splitsBarSmooth', 'kudosHeartPill', 'luggageTagTicket', 'statStepperWidget', 'nutritionFactsLabel', 'nativeAppCard', 'pressMastheadCard', 'calendarDayWidget', 'notificationBanner', 'boardingPassTicket', 'digitalTimeWidget', 'pollCard', 'pillToolbarPin', 'halftoneHeadline', 'subwayBadgeRow', 'dinoEasterEgg', 'instagramPostCard', 'photoBarChart', 'airdropShareSheet', 'squigglePaceLine']
