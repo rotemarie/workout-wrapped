@@ -54,3 +54,23 @@ export function getPaceUnit(sportType: SportType): string {
 export function formatElevation(meters: number): string {
   return `${Math.round(meters)}m`
 }
+
+export function formatTimeParts(seconds: number): { h: string; m: string; s: string } {
+  const total = Math.max(0, Math.round(seconds))
+  const h = Math.floor(total / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = total % 60
+  return { h: String(h).padStart(2, '0'), m: String(m).padStart(2, '0'), s: String(s).padStart(2, '0') }
+}
+
+export function formatRelativeTime(dateIso: string): string {
+  const then = new Date(dateIso).getTime()
+  const now = Date.now()
+  const diffMs = Math.max(0, now - then)
+  const diffMin = Math.floor(diffMs / 60000)
+  if (diffMin < 1) return 'just now'
+  if (diffMin < 60) return `${diffMin} min ago`
+  const diffHr = Math.floor(diffMin / 60)
+  if (diffHr < 24) return `${diffHr} hr ago`
+  return new Date(dateIso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}

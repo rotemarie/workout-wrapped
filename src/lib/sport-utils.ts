@@ -57,3 +57,14 @@ export function isCycling(type: SportType): boolean {
 export function isSwimming(type: SportType): boolean {
   return ['Swim', 'OpenWaterSwim'].includes(type)
 }
+
+export function getSportCode(type: SportType): string {
+  const map: Partial<Record<SportType, string>> = {
+    Run: 'RUN', TrailRun: 'TRL', Walk: 'WLK', Hike: 'HIK',
+    Ride: 'RID', GravelRide: 'GRV', MountainBikeRide: 'MTB', VirtualRide: 'VRD', EBikeRide: 'EBK',
+    Swim: 'SWM', OpenWaterSwim: 'OWS',
+    Workout: 'WRK', WeightTraining: 'WGT', Yoga: 'YOG', Crossfit: 'CRF',
+    Rowing: 'ROW', Kayaking: 'KAY', Skiing: 'SKI', Snowboard: 'SNB',
+  }
+  return map[type] ?? 'ACT'
+}
