@@ -4,13 +4,13 @@
 
 ## Goal
 
-Add 18 new sticker designs to the existing Presets/sticker system, modeled directly on 21 real reference screenshots the user collected (`creatives/` folder) — a mix of Instagram Story template genres (boarding pass, poll, countdown) and real OS/app UI mimicry (AirDrop share sheet, iOS Calendar notification, Instagram post). The goal is to close the "looks generated" gap identified after the first 6-sticker expansion: photo-first compositing, authentic material mimicry (barcodes, dot-matrix-style digits, distressed lettering), and asymmetric/native layouts, instead of flat centered stat cards.
+Add 19 new sticker designs to the existing Presets/sticker system, modeled directly on 21 real reference screenshots the user collected (`creatives/` folder) — a mix of Instagram Story template genres (boarding pass, poll, countdown) and real OS/app UI mimicry (AirDrop share sheet, iOS Calendar notification, Instagram post). The goal is to close the "looks generated" gap identified after the first 6-sticker expansion: photo-first compositing, authentic material mimicry (barcodes, dot-matrix-style digits, distressed lettering), and asymmetric/native layouts, instead of flat centered stat cards.
 
-Bringing the total sticker count from 14 to 32.
+Bringing the total sticker count from 14 to 33.
 
 ## Reference mapping
 
-21 screenshots collapse to 18 distinct designs (2 pairs were the same concept at different crops): the small/large nutrition label crops are one design (**Nutrition Facts Label**), and the mid-edit/finished pill-toolbar screenshots are one design (**Pill Toolbar + Pin**).
+21 screenshots collapse to 19 distinct designs (2 pairs were the same concept at different crops): the small/large nutrition label crops are one design (**Nutrition Facts Label**), and the mid-edit/finished pill-toolbar screenshots are one design (**Pill Toolbar + Pin**).
 
 ## Architecture
 
