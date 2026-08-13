@@ -8,7 +8,7 @@ export function generateBarcodeStripes(seed: string, count: number): number[] {
   for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0
   const widths: number[] = []
   for (let i = 0; i < count; i++) {
-    h = (h * 1103515245 + 12345) >>> 0
+    h = (Math.imul(h, 1103515245) + 12345) >>> 0
     widths.push(1 + (h % 4))
   }
   return widths
