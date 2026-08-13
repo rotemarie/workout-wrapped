@@ -72,7 +72,7 @@ export default function PresetControls({
           {TEMPLATE_ORDER.map((id) => {
             const tpl = TEMPLATES[id]
             const needsRoute = id === 'handDrawnRoute' && !hasRoute
-            const needsSplitsBar = id === 'splitsBar' && !hasSplits
+            const needsSplitsBar = (id === 'splitsBar' || id === 'photoBarChart') && !hasSplits
             const needsPaceCurve = (id === 'paceCurve' || id === 'paceCurveSmooth' || id === 'splitsBarSmooth') && !hasPaceCurveData
             const disabled = needsRoute || needsSplitsBar || needsPaceCurve
             const placed = isPlaced(id)
